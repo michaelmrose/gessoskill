@@ -2,9 +2,9 @@
 
 ## Status and purpose
 
-Status: M01–M13 complete; M14 audit corrections committed; final publication
-verification remains. Text-context publication and fresh source retrieval were
-observed at the M13 baseline.
+Status: M01–M14 complete. The strengthened context publication and both
+fresh retrieval paths have passed end-to-end verification. No unfinished
+modernization items remain; further work requires a new scope.
 Conversation handover and explicit recovery acknowledgement are documented.
 Testing, Ygg/Shard, qualification and offline dependency guidance are documented.
 Component, theme, rendering and HTMX context now distinguish generic and managed paths.
@@ -318,7 +318,7 @@ commits without separate instruction.
   Based on the exact prior Gessoskill revision and established maintainer
   workflow. No private transfer, actual JSON schema audit or automation
   implementation performed; those remain separate work.
-- [ ] M14 — Cross-document audit and fresh-context onboarding exercise.
+- [x] M14 — Cross-document audit and fresh-context onboarding exercise.
   Reacquire the published current Gessoskill artifact, follow the reading
   order, retrieve current Gesso HEAD, and recover a development position.
   Verify links, UTF-8 text, terminology, branch names, version discipline and
@@ -339,9 +339,24 @@ commits without separate instruction.
   definitions, managed swap restrictions, test and exporter entry points.
   Corrected publication/consumer required corpus from 12 to 19, tightened
   manifest/archive validation, clarified privacy limits, scoped fallback and
-  post-modernization continuation. Final artifact for these corrections must
-  be verified before marking M14 complete. No private transcript, installed
+  post-modernization continuation. No private transcript, installed
   revision or native qualification is inferred from this exercise.
+
+  Audit corrections committed at e83de4936b3c6d324133836b6ed511b1ed4c0a0b.
+  Workflow run 49171001890 completed successfully; downloaded artifact
+  16700196734 (134733 bytes, SHA-256
+  b2c88b8c086d971108732dd1a8644d99ab0809af85cbbbbcaff6041ec4540e4f).
+  Executed the strengthened README verifier against the new binary artifact:
+  all 19 required files, manifest checks, exact Git blob IDs and relative
+  Markdown file links matched. The updated source verifier independently
+  re-extracted the same 3465 Gesso files from the freshly downloaded source
+  ZIP. An intentionally incomplete ZIP with handover.md and its manifest
+  entry removed was rejected even without a supplied outer digest.
+  This is an in-conversation fresh acquisition exercise, not a separate
+  fresh ChatGPT session or a real private predecessor rotation. No current
+  local installed revision, native toolchain qualification or exhaustive
+  API/design audit was established. The completion commit changes only this
+  ledger; its own publication is a separate exact-HEAD artifact.
 
 ## Resumption and verification contract
 
