@@ -486,8 +486,8 @@ snapshot retrieval is not native qualification with a clean Git
 checkout, nor is running a narrow test a substitute for required
 real browser/provider or managed collection evidence.
 
-Detailed Ygg/Shard and qualification execution instructions belong
-to M12. Read current workflow.md and bb.edn in the meantime.
+See [testing-context.md](testing-context.md) for detailed Ygg/Shard,
+qualification execution and evidence-custody guidance; read current bb.edn.
 
 ## 10. Release decisions and independent completion scopes
 

@@ -92,7 +92,7 @@ to having read its entire contents.
 | Choreo and projection | choreo-context.md, live.md | II–VI |
 | Application assurance, correspondence and release | application-assurance-context.md | I, VII, IX–XII |
 | Proofs and typing | ansatz-context.md, typed-clojure-context.md, recife-context.md | I, III, VII, IX–XII |
-| Testing, qualification and release | current bb.edn, workflows, relevant source reports | VIII–XII |
+| Testing, qualification and release | testing-context.md, current bb.edn and workflows | VIII–XII |
 
 The modernized [workflow.md](workflow.md) defines the repository-based
 operational loop, revision-state tracking, testing, delivery and handover.
@@ -101,8 +101,8 @@ now specify numbered delivery, based on the inspected November 5 installer;
 confirm the actual current installed executable where its behavior matters.
 Historical revision numbers and bootstrap steps are not current tasks. Dependency context
 can contain old pins and roadmaps; use current deps.edn and actual adapters.
-Missing dedicated test context will
-be added by the modernization ledger. Do not invent them or assume they exist.
+Use [testing-context.md](testing-context.md) for current gate selection, Ygg/Shard,
+qualification and offline-tool guidance. Verify actual installed tooling.
 
 ## 4. Architectural invariants to preserve
 

@@ -2,7 +2,8 @@
 
 ## Status and purpose
 
-Status: M01–M11 complete; M12 is next. Text-context publication is verified.
+Status: M01–M12 complete; M13 is next. Text-context publication is verified.
+Testing, Ygg/Shard, qualification and offline dependency guidance are documented.
 Component, theme, rendering and HTMX context now distinguish generic and managed paths.
 Live guidance now distinguishes ordinary delivery, managed acquisition and durable publication.
 Application assurance, correspondence and release boundaries are documented.
@@ -296,9 +297,17 @@ commits without separate instruction.
   managed operation binding, pre-serialization guard and restricted swap
   semantics. Preserved ordinary authoring and debugging guidance with
   scope warnings. No full upstream JS/component audit or browser execution.
-- [ ] M12 — Document testing, Ygg/Shard, quick gates, qualification and
-  evidence reporting. Explain how to locate and use available offline tools
-  without rebuilding cljtools or claiming a complete dependency environment.
+- [x] M12 — Added testing-context.md; reconciled SKILL, workflow, Live and
+  application-assurance cross-references. Inspected Gesso gate/runner,
+  integrity, native launcher, exporter, hosted workflow and historical
+  diagnostic source at 2a24e3a55b72664dc7b6d289edb4f5706bf05b94; Ygg/Shard
+  CLI, timeout policy and recovery/timing source at
+  c23a04aabfc513b746d239b60cd9cce56b09895d; R5.1 11.05–11.06 and
+  12.13–12.14 at fe08c4f1fa5c64ef9f666fad12f7b47d7e4fc893. Documented
+  actual ordinary/opt-in selection, adaptive timeout policy, native managed
+  custody and lane-specific offline dependencies. Local PATH and cljtools
+  archive member inventory checked; missing native tools, no test execution
+  or installed-tool qualification. No binary or implementation changes.
 - [ ] M13 — Add concise conversation handover guidance: source HEAD is
   acquired separately from predecessor history; require exact identities,
   verification, recovery of pending revisions and explicit acknowledgement.

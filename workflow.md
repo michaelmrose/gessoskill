@@ -193,8 +193,8 @@ execution to obtain a passing result.
 For proof and assurance work, report what proposition and assumptions were
 checked, the affected proof dependencies and correspondence bridges, and the
 residual unproved obligations. Do not change qualification or release state
-merely because a local test passes. Detailed testing and qualification
-documentation is planned under M12.
+merely because a local test passes. See [testing-context.md](testing-context.md) for detailed testing,
+Ygg/Shard, qualification and offline dependency guidance.
 
 ## 5. Deliver one complete revision
 
@@ -310,5 +310,5 @@ baseline is Gessoplan r5.1 fe08c4f1fa5c64ef9f666fad12f7b47d7e4fc893.
 These are historical provenance, not retrieval defaults. This revision
 did not verify the installed ins implementation, execute Gesso test gates,
 or establish new architectural/proof requirements. M05 subsequently checked
-the supplied November 5 installer; see revision-workflow.md. M12 owns detailed
+the supplied November 5 installer; see revision-workflow.md. M12 added [testing-context.md](testing-context.md) for detailed
 testing and qualification guidance.

@@ -485,7 +485,7 @@ Test the actual selected layer and its negative neighbors:
 Use current bb.edn and CI gates. The Node/browser semantic corpus
 is useful but not physical Chromium; a deterministic fixture is not
 an installed network/provider qualification. See workflow.md and
-application-assurance-context.md. M12 owns detailed test execution.
+application-assurance-context.md and [testing-context.md](testing-context.md).
 
 The reviewed source is an app-local indexed invalidation system plus
 a selected single-node outbox/host. Prior multi-node designs proposed
