@@ -2,7 +2,8 @@
 
 ## Status and purpose
 
-Status: M01–M08 complete; M09 is next. Text-context publication is verified.
+Status: M01–M09 complete; M10 is next. Text-context publication is verified.
+Application assurance, correspondence and release boundaries are documented.
 Choreo architecture and portable implementation navigation are documented.
 Ansatz/Lean, Typed Clojure and Recife context now distinguish their subjects.
 Biff and XTDB context now describe the current pins and source-pinned adapter.
@@ -263,10 +264,17 @@ commits without separate instruction.
   and witness correspondence, intended operation admission, outcomes,
   provisional state and recovery. Documented scope rather than claiming
   a full source audit, physical correspondence or new test/proof results.
-- [ ] M09 — Write application assurance and proof correspondence context.
-  Cover preflight, supported obligation generation, evidence custody,
-  translation/refinement, physical execution, failure boundaries and the
-  distinction between checked claims and unproved obligations.
+- [x] M09 — Added application-assurance-context.md and updated SKILL.md.
+  Consulted selected normative R5.1 sections in Parts VII, IX, X and XI at
+  fe08c4f1fa5c64ef9f666fad12f7b47d7e4fc893 and actual assurance, preflight,
+  proof/certificate, dependency/writer coverage, Operational and release
+  namespace descriptions and public inventories at Gesso
+  2a24e3a55b72664dc7b6d289edb4f5706bf05b94. Documented source-derived
+  obligations, coherent composition and live-handle custody, physical
+  correspondence, selected Operational qualification, release decisions and
+  fail-closed limits. Distinguished diagnostic reports from issuers and
+  declared closure from physical and product completeness. No full issuer
+  audit, test run, qualification, new theorem or implementation change claimed.
 - [ ] M10 — Modernize live.md against current SSE, fragment, continuity,
   optimism and physical execution machinery. Retain actual recurring bugs;
   do not portray multi-node plans as delivered features.
