@@ -111,9 +111,12 @@ or integrity on its own.
 The tool source is https://github.com/michaelmrose/ygg on main. Both
 extensionless executables ygg and shard, their Clojure source under
 src/shard/, tests and reset-processes.py live there. Shard is not a
-separate verified GitHub repository. Resolve its exact HEAD and install
+separate verified GitHub repository. Retrieve the exact current main archive
+using [repository-archives.md](repository-archives.md) (Ygg source snapshot,
+ygg-source-<SHA>). The archive includes both tools but is not an installation.
+Resolve its exact HEAD and install
 a mutually compatible set under the maintainer's established workflow.
-The current reviewed source is
+The historical M12 reviewed source is
 c23a04aabfc513b746d239b60cd9cce56b09895d. Do not confuse it with whatever
 executables happen to be on PATH.
 

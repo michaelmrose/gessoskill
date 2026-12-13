@@ -399,3 +399,9 @@ Gessoskill. Added Gessoplan r5.1 source publication at
 on Gessoskill main. The existing lightweight context workflow remains the
 onboarding default. This is an extension outside the completed M01–M14 ledger;
 no canonical design, Gesso implementation or binary tooling changes are made.
+
+The maintainer then requested equivalent Ygg/Shard publication. Ygg main
+`c3b6117f8ca48d7d376a21eadc0a148d2404a40f` adds its source workflow and
+README instructions. The shared archive guide and testing context now describe
+Ygg acquisition; repository-archives.md is required by the context publisher
+and README verifier. No tool implementation or installed environment changed.

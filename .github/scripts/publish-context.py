@@ -15,6 +15,7 @@ REQUIRED = {
     "gesso.md", "live.md", "htmx.md", "biff-context.md", "ansatz-context.md",
     "xtdb-context.md", "choreo-context.md", "application-assurance-context.md",
     "typed-clojure-context.md", "recife-context.md", "testing-context.md", "handover.md",
+    "repository-archives.md",
 }
 SAFE_COMPONENT = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*\Z")
 

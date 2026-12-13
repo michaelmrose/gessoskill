@@ -13,6 +13,7 @@ uncommitted files, local ignored build output or private conversations.
 | michaelmrose/gesso | application-assurance | Gesso source snapshot | gesso-source- | gesso.tar.gz / gesso/ |
 | michaelmrose/gessoplan | r5.1 | Gessoplan source snapshot | gessoplan-source- | gessoplan.tar.gz / gessoplan/ |
 | michaelmrose/gessoskill | main | Gessoskill source snapshot | gessoskill-source- | gessoskill.tar.gz / gessoskill/ |
+| michaelmrose/ygg | main | Ygg source snapshot | ygg-source- | ygg.tar.gz / ygg/ |
 
 Each full-source artifact is named by its prefix followed by the full
 commit SHA. The outer ZIP has exactly the inner tar.gz, SHA256SUMS and
@@ -30,7 +31,7 @@ Replace OWNER, REPO, BRANCH, PREFIX and SHA with the actual values.
 Require the matching successful workflow run and nonexpired artifact.
 Discover the actual binary download operation and verify the bytes,
 revision metadata and inner checksum before safe extraction. Use a fresh
-directory for each checkout; recheck HEAD before writes.
+directory for each extraction; recheck HEAD before writes.
 
 ## Choose the appropriate archive
 
@@ -44,11 +45,16 @@ directory for each checkout; recheck HEAD before writes.
   ZIP. Do not download it merely to read the guides. Presence of tools
   does not establish compatibility, dependency completeness or permission
   to execute them. Inspect them only when relevant.
+- Ygg's full archive includes both Ygg and Shard executables, supporting
+  Clojure/Python source, tests and documentation. It excludes application-local
+  .ygg run state, ZFS snapshots and installed dependencies. Use it to inspect
+  the current tool implementation, not as evidence of the installed version
+  or successful native execution.
 - The existing gessoskill-context-<SHA> artifact is unchanged as the
   default onboarding mechanism, omits cljtools, and contains per-document
   checksums rather than an inner tarball.
 
-All three workflows publish on every push to their named branch and
+All four full-source workflows publish on every push to their named branch and
 retain artifacts for seven days. Manual dispatch is declared, but GitHub
 requires the workflow on the default branch. Gessoplan's historical main
 branch was left untouched; do not assume dispatch on r5.1 is available.

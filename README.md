@@ -125,7 +125,8 @@ with zipfile.ZipFile(archive) as z:
                 "revision-workflow.md", "workflow.md", "git-commit.md",
                 "gesso.md", "live.md", "htmx.md", "biff-context.md", "ansatz-context.md",
                 "xtdb-context.md", "choreo-context.md", "application-assurance-context.md",
-                "typed-clojure-context.md", "recife-context.md", "testing-context.md", "handover.md"}
+                "typed-clojure-context.md", "recife-context.md", "testing-context.md", "handover.md",
+                "repository-archives.md"}
     assert {"context/" + n for n in required} <= files.keys()
 
 root = Path(tempfile.mkdtemp(prefix="gessoskill-", dir="/mnt/data"))
@@ -137,7 +138,7 @@ print("Verified context", head, root / "context", len(files), "documents")
 ```
 
 Run with assertions enabled, or replace them with explicit exceptions.
-Report the exact SHA, path and document count. Require the full 19-document
+Report the exact SHA, path and document count. Require the full 20-document
 baseline above; future intentional additions must be reconciled with the publisher.
 For an independent audit, compare every extracted document's Git blob identity
 (SHA-1 of the bytes prefixed by the Git blob header) to the pinned tree. Recheck
@@ -157,8 +158,8 @@ Do not use an older artifact or a mixed set of moving-branch files.
 
 ## Complete repository archives
 
-For bulk acquisition of Gessoplan r5.1 or the complete Gessoskill repository
-(including tracked cljtools), use [repository-archives.md](repository-archives.md).
+For bulk acquisition of Gessoplan r5.1, Ygg and Shard, or the complete
+Gessoskill repository (including tracked cljtools), use [repository-archives.md](repository-archives.md).
 Gessoskill now publishes a separate full-source snapshot on every main push.
 The small text-context artifact above remains the default for onboarding.
 
