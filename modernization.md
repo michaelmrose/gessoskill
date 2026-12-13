@@ -2,9 +2,9 @@
 
 ## Status and purpose
 
-Status: M01 complete; M02 publication and bootstrap implemented, awaiting
-observed artifact verification. The recovered revision-delivery guide awaits
-M05 review.
+Status: M01 and M02 complete; M03 is next. The text-context artifact has
+been published, downloaded, verified and safely extracted using the GitHub
+connector. The recovered revision-delivery guide awaits M05 review.
 This document is the durable handover for the modernization effort. If a
 conversation is interrupted, read this file from the current Gessoskill HEAD,
 inspect the intervening commits and resume the first unfinished work item.
@@ -178,12 +178,23 @@ commits without separate instruction.
   The original archive remains in Git history. This ledger update and the
   repaired guide are committed together. Current installer correspondence
   and full workflow modernization remain open in M05.
-- [ ] M02 — Add the context-only GitHub Actions publication workflow and
-  minimal root README bootstrap. Publish and actually download the first
-  verified artifact using the connector. This is deliberately early so later
-  work does not depend on repeated manual tar uploads. Implementation: root
+- [x] M02 — Implemented and verified context-only publication and bootstrap.
+  Implementation commit `27226218f81a7b0cd2929522d13a019184666e94`:
   README.md, .github/workflows/gessoskill-context.yml and
-  .github/scripts/publish-context.py; end-to-end verification pending.
+  .github/scripts/publish-context.py. GitHub Actions run 49148752534 succeeded;
+  artifact 16691081585 was discovered by exact HEAD and downloaded through
+  the dedicated connector into the execution environment. Outer SHA-256
+  `a75ff43291328c562c8b3846e7d6ab90101d8e3db4563777f04d4d1edc74e424` matched.
+  The ZIP was 52,888 bytes and contained 11 validated text documents
+  (126,622 bytes), revision.txt and SHA256SUMS, without cljtools. Every
+  document checksum, exact metadata, ZIP integrity, UTF-8 and safe member
+  validation passed. The README Python example was executed against the
+  downloaded artifact and passed. Local tests of the exact publisher blob
+  `9d3fad390727d5844283b686e3780d864ffbc545` confirmed committed-byte selection,
+  directory exclusion, checksum generation, and rejection of wrong HEAD,
+  binary Markdown and symlinks. These IDs are historical evidence, not
+  retrieval defaults. Recording completion creates a new HEAD; subsequent
+  retrieval must resolve that new HEAD and its own artifact.
 - [ ] M03 — Add SKILL.md and establish required/conditional reading order,
   scope, authority, branch selection and source acquisition. Reconcile root
   README and gesso-source-retrieval.md; avoid circular bootstrap.
