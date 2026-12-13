@@ -2,7 +2,8 @@
 
 ## Status and purpose
 
-Status: M01–M05 complete; M06 is next. Text-context publication is verified.
+Status: M01–M06 complete; M07 is next. Text-context publication is verified.
+Biff and XTDB context now describe the current pins and source-pinned adapter.
 SKILL.md defines the operating contract; workflow.md defines the development
 loop; revision-workflow.md and git-commit.md define numbered delivery. The
 current installed ins binary has not been inspected; the November 5 source
@@ -229,10 +230,17 @@ commits without separate instruction.
   package validation. Reconciled SKILL.md and workflow.md. The live installed
   executable and untested edge cases remain unverified; no Gesso source,
   installer or binary tooling changed.
-- [ ] M06 — Update Biff and XTDB dependency context. Inspect current deps.edn,
-  vendor/biff-xtdb and relevant exact-version upstream boundaries. Cover
-  graph, effects, transaction authority and correspondence without unsupported
-  claims about dependency versions.
+- [x] M06 — Rewrote biff-context.md and added xtdb-context.md. Inspected
+  Gesso dependency declarations, vendor README and adapter transaction,
+  authorization, KV and lifecycle implementation, selected model/Live and
+  provider-contract/origin source at 2a24e3a55b72664dc7b6d289edb4f5706bf05b94.
+  Reviewed Biff 2.0.7 public FX/Graph and FX interpreter/core system source
+  at 5a41f2120ca9cb6925165dbe5467e9524756d127 and selected R5.1 normative
+  sections at fe08c4f1fa5c64ef9f666fad12f7b47d7e4fc893. Distinguished
+  migration/testing adapter from qualified release provider; documented
+  explicit value flow, guarded transaction footprints, basis/outcome and
+  open provider premises. No XTDB upstream byte/semantic audit, resolved
+  JAR verification or tests claimed. Updated SKILL.md reading order.
 - [ ] M07 — Update Ansatz context and add Typed Clojure/Recife coverage as
   needed. Describe actual integration and role separation, pinned versions,
   proof subjects, assumptions, kernel vs elaboration and independent Lean

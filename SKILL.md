@@ -88,7 +88,7 @@ to having read its entire contents.
 | --- | --- | --- |
 | Components, Hiccup, theme, HTMX | gesso.md, htmx.md | V–VIII |
 | Live, acquisition, optimism, recovery | live.md, htmx.md | II, IV–VI, VIII, X |
-| Business rules, FX, authorization, XTDB | biff-context.md | I, II, IV, VII, X |
+| Business rules, FX, authorization, XTDB | biff-context.md, xtdb-context.md | I, II, IV, VII, X |
 | Choreo and projection | live.md (partial); inspect Choreo source | II–VI |
 | Proofs, typing and assurance | ansatz-context.md (partial) | I, III, VII, IX–XII |
 | Testing, qualification and release | current bb.edn, workflows, relevant source reports | VIII–XII |

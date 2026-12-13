@@ -1,54 +1,246 @@
 # Biff — Gesso dependency context
 
-Purpose: compact seed for Gesso development conversations, not a substitute for exact-version source inspection or a claim of verified Biff correctness. Retrieve individual implementation files only when a revision depends on them.
+Biff supplies ordinary Clojure infrastructure for system assembly, effects
+and graph queries. Gesso owns application construction, source-derived
+semantics, authoritative operation realization, Live/Choreo and assurance.
+This document is a navigation aid, not an API substitute or a certificate
+of Biff correctness. [xtdb-context.md](xtdb-context.md) owns the selected
+backend and vendored adapter discussion.
 
-## Identity and version discipline
+## 1. Resolve versions and source identity
 
-- Upstream: https://github.com/jacobobryant/biff ; documentation: https://biffweb.com/
-- Supplied `biff.tar.gz` checkout: commit `bb789b6bdd2008767f6649865c7e8174e1832d5e`, dated 2026-11-12, subject `2.0.6` (changelog release date 2026-11-11).
-- Gesso v2930 snapshot (`typed-clojure`, `deps.edn`): `com.biffweb/core`, `com.biffweb/fx`, `com.biffweb/graph` **2.0.2**; `com.biffweb/xtdb` **2.0.0**, excluding its transitive core/fx/graph; XTDB API/core/AWS **2.2.0-beta1**. Clojure 1.12.5; Java 21 minimum for Biff 2.0.1+.
-- The supplied checkout's Git history contains release commits [2.0.2 (`f83523df0827af9af3ebd4b9fb42a7f1381a0c02`)](https://github.com/jacobobryant/biff/tree/f83523df0827af9af3ebd4b9fb42a7f1381a0c02) and [2.0.0 (`f0c9627`)](https://github.com/jacobobryant/biff/tree/f0c9627). Prefer those revisions or actual pinned JAR source for correspondence investigations. Release-commit identity does not establish JAR byte correspondence.
-- Do not silently upgrade or substitute the newer checkout for pinned libraries. The 2.0.6 checkout's XTDB library declares XTDB 2.1.0, not Gesso's explicit provider version.
-- Later changes include FX exception handling (2.0.5, avoiding OOM on state-function failure), graph/Ring request-query error behavior (2.0.4), and FX `:biff.fx/swap!` introduced after 2.0.2. Do not assume these behaviors exist in Gesso's pinned version.
+Read Gesso's actual deps.edn before choosing a dependency source. At the
+M06 implementation baseline (application-assurance commit
+2a24e3a55b72664dc7b6d289edb4f5706bf05b94, after v3776), the root pins are:
 
-## Relevant interfaces and source map
+| Artifact | Declaration |
+| --- | --- |
+| org.clojure/clojure | 1.12.5 |
+| com.biffweb/core | 2.0.7 |
+| com.biffweb/fx | 2.0.7 |
+| com.biffweb/graph | 2.0.7 |
+| com.biffweb/xtdb | local/root vendor/biff-xtdb |
+| com.xtdb/xtdb-api, xtdb-core, xtdb-aws | 2.2.1 |
+| com.taoensso/nippy | 3.10.0 |
+| com.taoensso/encore | 3.173.1 |
+| com.taoensso/truss | 2.5.1 |
 
-Biff 2 is modular. Public namespaces are `com.biffweb.*`, conventionally aliased `biff.core`, `biff.xtdb`, `fx`, `graph` in Gesso. Source paths below are relative to the Biff repository.
+The Biff 2.0.7 upstream source revision is
+[5a41f2120ca9cb6925165dbe5467e9524756d127](https://github.com/jacobobryant/biff/commit/5a41f2120ca9cb6925165dbe5467e9524756d127),
+whose subject is "2.0.7: address Nippy vulnerabilities". The core, FX and
+Graph source files discussed below were fetched at that exact commit.
+This is source-revision identification, not a byte check of the resolved
+JARs or attestation of loaded code. Do not silently move to the newest
+upstream branch or a different artifact version.
 
-| Library | Public interfaces / purpose | Implementation paths |
-|---|---|---|
-| core | `start`, `stop`, `component-shim`, `register`, `get-registry`, `validate`, `validate-with-ex` | `libs/core/src/com/biffweb/core.clj`; `core/impl/{system,validation}.clj` in same directory |
-| fx | `machine`, `defmachine`, `pipeline`, `defpipeline`, `module`, `uuid4`, `uuid7` | `libs/fx/src/com/biffweb/fx.clj`; `fx/impl.clj`, `fx/impl/pipeline.clj` |
-| graph | `query->ast`, `resolver`, `defresolver`, `new-ctx`, `query`, `module`, `fx-handlers` | `libs/graph/src/com/biffweb/graph.clj`; `graph/impl/{ast,resolver,ctx,query,validation}.clj` |
-| xtdb | `q`, `execute-tx`, `submit-tx`, `authorized-write`, `make-resolvers`, `schema-module`, `module` | `libs/xtdb/src/com/biffweb/xtdb.clj`; `xtdb/impl/{tx,authorize,resolver,system,kv,util}.clj` |
-| ring | `make-handler`, `path`, `defpath`, session/CSRF/resource/default middleware, `module` | `libs/ring/src/com/biffweb/ring.clj`; `ring/impl/{server,middleware,path}.clj` |
+Upstream repository: https://github.com/jacobobryant/biff ;
+documentation: https://biffweb.com/ . Consult exact-version source and
+artifact manifests when a change depends on provider behavior. Biff 2
+uses modular com.biffweb.* namespaces. Its upstream SQLite and Datastar
+defaults are not reasons to replace Gesso's XTDB and HTMX architecture.
+The older Biff 2.0.2, XTDB 2.2.0-beta1 and Biff 2.0.6 context pins have
+been superseded; retain historical provider identities in evidence where
+they describe the actual historical subject.
 
-Other library directories include `authenticate`, `background`, `config`, `run`, `sqlite`, `datastar`, `admin`, `tasks`, `defaults`, `stuff`. Datastar/SQLite are not replacements for Gesso's HTMX/XTDB architecture.
+The ordinary, formal, Typed Clojure, Ansatz and Aleph qualification
+classpaths are deliberately distinct. Read deps.edn and the exact selected
+gate. A dependency upgrade, even a security-motivated upgrade, can change
+the subject of a previously reviewed artifact, proof premise or qualification.
+Do not copy historical digests into new evidence.
 
-## Lifecycle and effects
+## 2. Core system and lifecycle
 
-Core modules are maps. `:biff.core/init` entries initialize context; `:biff.core/start` modules have qualified `:biff.core/id` values and explicit start ordering. The inspected 2.0.2 system implementation rejects conflicting init keys and missing/duplicate/unknown lifecycle IDs. Start threads the system map through modules; successful starts with stops compose `:biff.core/stop-system` in reverse order. Do not infer automatic cleanup on every partial-start exception, public traffic closure, or generation fencing from Biff alone. Those must be established by the actual Gesso host boundary.
+Upstream paths relative to the Biff source checkout:
 
-FX machines have a `:start` state and a map of named state functions. Call with `ctx` and arguments to execute; no arguments returns the state definitions. States produce effect descriptions and optionally `:biff.fx/next`; `:biff.fx/return` is an exit. Pipelines arrange sequential states, with optional initial effects and early return. FX recognizes effect vectors via the installed handler map; `:biff.fx/seq` executes ordered entries. Do not rely on arbitrary map key iteration order for dependent effects. Handler execution is not a universal transaction or proof of atomicity.
+- libs/core/src/com/biffweb/core.clj
+- libs/core/src/com/biffweb/core/impl/system.clj
+- libs/core/src/com/biffweb/core/impl/validation.clj
 
-The inspected 2.0.2 implementation injects `:biff.fx/now`, `:biff.fx/seed`, and lazy random UUID sequences into state-function context. Handler invocation uses the machine context and effect arguments. Thus directly calling a state function, or expecting all injected values in handlers, can differ from actual FX execution. `uuid4` / `uuid7` take explicit seeds (and time for v7), return UUID plus next seed; deterministic generation with those inputs is distinct from fresh per-state injection. The newer checkout has additional seed metadata and safer exception logging; consult pinned source.
+The core provides module/system lifecycle and registry/validation
+infrastructure. Modules contribute :biff.core/init, and lifecycle modules
+declare qualified :biff.core/id, :biff.core/start and optionally
+:biff.core/stop. The inspected 2.0.7 system implementation validates
+module IDs and start order, refuses overlapping module init keys, and
+threads a system map through the declared starts. Init functions receive
+the modules Var; default on-tx dispatch also reads that Var. The explicitly
+supplied initial system is merged after module initialization. Review
+overrides and changing Var identities where a checked assembly depends
+on them.
 
-Graph resolvers declare input/output query shapes and a function; resolver IDs and optional batching are represented explicitly. `query` resolves requested values using context/resolvers; `module` collects resolvers and middleware and provides the graph FX query handler `:biff.graph.fx/query`. Graph metadata can inform dependencies but does not prove all hidden reads, authorization, temporal scope, purity, or resolver correctness. Inspect resolver and query internals before making stronger claims.
+Successful starts with a stop callback compose :biff.core/stop-system in
+reverse order. The native implementation does not catch arbitrary later
+start failure to roll back all prior starts. A throwing stop callback can
+prevent subsequent stops. Neither traffic closure nor generation fencing
+follows from ordinary Biff startup. These must be provided and observed
+at the selected Gesso host boundary.
 
-## Gesso-owned boundaries
+Current Gesso navigation:
 
-Start from these Gesso source files, not from a fresh read of all of Biff:
+| Path | Responsibility |
+| --- | --- |
+| src/gesso/live/application_preflight/biff.clj | Internal canonical Ring/Hiccup wrapper and Biff handler installation |
+| src/gesso/live/application_preflight.clj | Public application construction and preflight boundary |
+| src/gesso/live/outbox/biff.clj | Checked opt-in single-node outbox lifecycle |
+| src/gesso/assurance/proof/checked_biff_http_module_assembly.clj | Checked module assembly |
+| src/gesso/assurance/proof/checked_biff_http_application_configuration.clj | Checked application configuration |
+| src/gesso/assurance/proof/checked_biff_host_adoption.clj | Host adoption boundary |
 
-- `src/gesso/model/core.clj`: model integration, Biff FX/graph/XTDB and Gesso Live-aware `q`.
-- `src/gesso/model/tx.clj`: transaction construction/validation and guarded writer mediation. Notes identify validation within Biff 2 `execute-tx`.
-- `src/gesso/live/application_preflight/biff.clj`: `start-biff-application!` delegates to Biff startup after relevant preflight.
-- `src/gesso/live/outbox/host.clj`: managed host `start!` / `stop!`, owner lifecycle, activation and worker boundaries.
-- `src/gesso/assurance/proof/checked_biff_http_module_assembly.clj` and `checked_biff_http_application_configuration.clj`: checked assembly/configuration.
-- `src/gesso/assurance/example/physical_single_node_http.clj`: physical HTTP fixture.
-- `doc/claim-proof-obligation-ledger.org`: current correspondence obligations and exact evidence.
+The internal preflight wrapper checks the current assembly and guards
+actual Hiccup bodies before gesso.http serialization. Its own docstring
+excludes arbitrary pre-serialized HTML, later handler replacement and
+server modules ignoring :biff.ring/handler. Do not present this wrapper as
+complete installed-server or route coverage.
 
-Gesso owns its business semantics, source-derived obligations, admission, protected writer policy, transaction/outcome identity, temporal projection, publication and browser adoption. Biff supplies execution infrastructure. Verify exact installed callback, resolver, route, writer and lifecycle identities as required by the selected assurance profile. A valid abstract operation does not automatically establish real Biff/XTDB execution correspondence. Source inspection is not a proof of arbitrary provider behavior; record environmental premises explicitly.
+The outbox Biff integration validates provider availability and module
+ordering; its worker starts after Live and XTDB and drains before they
+stop. Its checked startup has additional rollback handling and retains
+retryability when drain/rollback cannot complete. These are actual
+Gesso-owned lifecycle contracts; direct biff/start does not establish them.
+Read the real implementation and race/failure tests before modifying them.
 
-## Use in subsequent conversations
+## 3. FX: effects and explicit value flow
 
-Read this note as a navigation aid. Consult `deps.edn` at the actual Gesso head before trusting its versions. Fetch only the upstream path at the relevant revision when needed; use supplied offline dependency JARs for executable checks. Keep Gesso's ordinary, formal, and Aleph qualification classpaths separate where required. No need to upload the Biff repository for routine Gesso work. No source changes, upstream tests or artifact equivalence checks were performed in preparing this note.
+Public namespace com.biffweb.fx, commonly aliased fx. At the reviewed
+upstream commit inspect:
+
+- libs/fx/src/com/biffweb/fx.clj
+- libs/fx/src/com/biffweb/fx/impl.clj
+- libs/fx/src/com/biffweb/fx/impl/pipeline.clj (when pipeline details matter)
+
+machine/defmachine create a callable with named states including :start;
+calling without arguments returns the state map. pipeline/defpipeline
+provide sequential states, optional initial effects and early return.
+module contributes dynamic handler lookup from the modules Var.
+
+Important actual machine behavior in 2.0.7:
+
+- :start receives ctx and invocation arguments (and an optional initial
+  effect result). A subsequent state receives ctx and the previous output
+  map, not the original invocation arguments automatically.
+- Each step injects :biff.fx/now, :biff.fx/seed, individual UUID seeds and
+  lazy random UUID sequences into the state-function context. The
+  interpreter invokes effect handlers with the original machine context
+  and explicit effect arguments, not that merged per-state context.
+- A vector is recognized as an effect when its first value exists in the
+  resolved handler map. An arbitrary vector is not necessarily an effect.
+  An unknown handler in an ordinary value position does not automatically
+  receive the same validation as an explicitly selected initial handler.
+- :biff.fx/seq processes its ordered entries before the other recognized
+  effects in the result map. Within a map, do not rely on iteration order
+  for dependent effects. Results from ordered entries are merged into the
+  step output; subsequent state input is that output.
+- :biff.fx/next chooses the next state, :biff.fx/return exits; both cannot
+  coexist in the evaluated result. Non-map returns are normalized into
+  a return value by the inspected step implementation.
+- uuid4 and uuid7 take explicit seeds (plus time for v7) and return a UUID
+  and next seed. The default interpreter's fresh clock/random injection
+  is not the same thing as deterministic explicit invocation.
+- The 2.0.7 implementation contains :biff.fx/swap! and excludes lazy UUID
+  sequences from injected exception diagnostics. Avoid assuming an
+  arbitrary effect failure is rollback or that diagnostics are safe to
+  disclose without reviewing their contents.
+
+This explains a recurring integration trap: directly invoking a state
+function or reading :biff.fx/now inside a handler can differ from actual
+machine execution. Bind required clocks and inputs explicitly at the
+correct semantic boundary. Do not solve missing-context defects by
+trusting client-supplied privileged fields.
+
+R5.1 Part IV section 04.10 (FX value flow and lifecycle) requires explicit
+value/effect dependencies, capability provenance and defined completion.
+Treat ctx as a capability-bearing environment, not a second mutable
+domain state or a hidden accumulator. Authentication at entry does not
+freeze mutable authorization. Enqueue or handler return is not necessarily
+authoritative completion. Biff's machine interpreter is infrastructure;
+its sequencing alone is not transactional atomicity, choreography
+knowledge, logical-command identity or proof of source-derived semantics.
+
+## 4. Graph: queries, declarations and observation
+
+Public namespace com.biffweb.graph, commonly graph. At the reviewed
+upstream commit the public graph.clj provides query->ast, resolver,
+defresolver, new-ctx, query, module, fx-handlers and uml. For deeper work
+inspect libs/graph/src/com/biffweb/graph/impl/ (ast, resolver, ctx, query,
+validation where present) at that same revision.
+
+resolver builds a declaration with input/output query ASTs, a qualified
+ID and resolve function, plus optional batch support. The public resolve-fn
+takes ctx and input; the wrapper obtains input from :biff.graph/input.
+defresolver can also construct an FX machine or pipeline. new-ctx applies
+middleware, validates and indexes resolvers; public query accepts explicit
+starting data and desired query, and may use :biff.core/wrap-db-snapshot.
+The module collects resolver/middleware declarations and installs
+:biff.graph.fx/query. The public 2.0.7 query doc describes unresolved
+request attributes as producing :biff.ring/status 400 in exception data.
+Inspect actual resolution behavior before relying on fine-grained error,
+cache or batch semantics.
+
+Graph input/output declarations describe resolution dependencies and
+shapes; they do not prove all hidden reads, authorization, freshness,
+temporal scope, purity, cache ownership or resolver correctness.
+A query result does not confer authority to write, or become a remote
+participant's knowledge absent an admitted acquisition/communication.
+Check effective resolver identities, installed context and snapshot scope.
+
+Gesso's src/gesso/model/core.clj compiles declarative entity descriptors
+into persisted-column/schema plumbing, by-ID and equality lookups, document
+Graph projections and conventional single-document FX operations. Malli
+map entries opt into generated projections with :gesso.model/graph (true
+or a keyword alias). Complex relationships and workflows remain ordinary
+application code using shared model command/transaction primitives.
+The model compiler is not the entire language or a universal proof that
+a resolver is complete.
+
+R5.1 04.01 (model integration) makes model public core the semantic
+boundary. Choreography consumes public model interfaces rather than
+reaching into other models' private schema, domain, graph or FX internals.
+The suggested namespace layout is conventional; dependency discipline
+is normative. HumanHelp policy remains HumanHelp-owned.
+
+## 5. Model transaction and assurance integration
+
+Start with src/gesso/model/command.clj, core.clj and tx.clj. The inspected
+tx namespace uses a plan containing :commands, :guards, :assertions and
+:changes. Commands describe mutation and ordinary preconditions; guards
+protect decision-relevant documents even when they are not mutated;
+assertions express other conditions; changes describe semantic Live
+notification. This namespace does not choose domain transitions or
+authorization policy.
+
+tx/prepare normalizes plans, translates operations, performs Biff core
+validation of put/patch documents and formats HoneySQL assertions.
+It does not execute the transaction. tx/transact! delegates the prepared
+operation to Gesso Live's transact-and-notify! and preserves the returned
+consistency-aware context. A Biff listener poll is an optional post-commit
+latency hint; its failure does not turn commitment into rejection.
+tx/transact-with-outbox! adds a separately declared trusted publication
+contract to the Live execution path; intent records/guards belong in the
+same physical transaction. Domain-only prepare is not its complete
+physical footprint, and suppressing immediate dispatch does not suppress
+durable intent recording.
+
+The Biff/XTDB native authorized-write wrapper is not automatically the
+Gesso protected operation boundary. See xtdb-context.md for the exact
+vendored behavior and the distinction between pre-read authorization and
+transaction-protected predicates.
+
+Source-shaped effects and Biff schema validation do not prove that the
+installed HTTP route, handler, graph resolver, writer or worker consumed
+the checked declaration. Identify the actual invoked functions, exact
+assembly and provider, transaction guards, outcome correlation and
+competing writers for the claim. Preserve diagnostic/physical observation,
+checked semantics and conditional proof distinctions.
+
+## 6. Provenance and limits
+
+M06 inspected Gesso deps.edn, model core/tx, Live XTDB consistency,
+Biff preflight/outbox lifecycle and the vendored XTDB adapter at
+2a24e3a55b72664dc7b6d289edb4f5706bf05b94. Upstream Biff FX public and
+interpreter source, Graph public source and core system implementation
+were fetched at 5a41f2120ca9cb6925165dbe5467e9524756d127.
+Relevant R5.1 sections were inspected at Gessoplan
+fe08c4f1fa5c64ef9f666fad12f7b47d7e4fc893. Further Graph internals,
+pipeline implementation, all core validation internals, actual artifact
+resolution and executable integration were not audited here. No dependency
+upgrade, tests or provider qualification were performed. These identities
+record the review basis, not future retrieval defaults.
