@@ -1,0 +1,254 @@
+# Gessoskill modernization plan
+
+## Status and purpose
+
+Status: planned; no modernization changes beyond this charter have been made.
+This document is the durable handover for the modernization effort. If a
+conversation is interrupted, read this file from the current Gessoskill HEAD,
+inspect the intervening commits and resume the first unfinished work item.
+Do not restart the project or treat a conversation's recollection as proof that
+an item was completed.
+
+Repositories:
+
+- Gessoskill: https://github.com/michaelmrose/gessoskill, branch `main`.
+- Gesso: https://github.com/michaelmrose/gesso, active development branch
+  `application-assurance`. The former `typed-clojure` branch is historical.
+- Gessoplan: https://github.com/michaelmrose/gessoplan; consult the maintained
+  canonical design and establish its intended branch before relying on it.
+
+Gessoskill is the operational and architectural onboarding context for AI-assisted
+Gesso development. It should let a fresh conversation acquire its instructions,
+retrieve the exact current implementation and undertake the next bounded revision
+without the maintainer manually attaching a collection of context files.
+
+This is a modernization of existing knowledge, not a wholesale rewrite that
+discards useful historical lessons. Preserve valid rules and recurring failure
+modes while correcting obsolete claims and reorganizing responsibilities.
+
+## Scope and non-goals
+
+Focus on human-readable text: existing Markdown files, text masquerading as
+another format, missing context documents, navigation and retrieval instructions.
+Add the minimal GitHub Actions infrastructure necessary to publish a readily
+retrievable text-context artifact.
+
+Do not spend this effort rebuilding, updating, repackaging or documenting the
+binary toolchain in `cljtools/` in depth. Keep those files unchanged and exclude
+them from the ordinary context artifact. A short inventory and a pointer for
+optional use are sufficient. Toolchain acquisition and offline dependency
+completeness are separate projects.
+
+Do not change Gesso implementation, Gesso's revision numbering, or the canonical
+Gessoplan merely to make these documents agree. Identify real conflicts and
+refer them to their respective projects. Do not implement the ten-conversation
+rotation, private transcript storage or a Google Drive integration here.
+
+Gessoskill is public. Do not put private conversation exports, credentials,
+machine-local secrets or unpublished work into it or its artifacts.
+
+## Starting inventory and findings
+
+The uploaded Gessoskill archive and GitHub inventory were examined at the start
+of this effort. The starting remote main commit was
+`d035f5e358770b1813a2f41ec69e2dfe4705590d`. Recheck current HEAD before editing;
+the following is a baseline, not a substitute for current inspection.
+
+| Existing file | Required treatment |
+| --- | --- |
+| gesso-source-retrieval.md | Preserve the tested retrieval procedure; reconcile it with the new Gessoskill bootstrap and avoid duplicated contradictory instructions. |
+| revision-workflow.md | It is actually a 20,480-byte uncompressed tar containing a v900 Markdown file and a commit-message file. Recover the text, preserve the original in Git history, and then modernize the contract. |
+| workflow.md | Org-mode text with a Markdown extension. Replace manual clipping and the assertion that the LLM is the source of truth with the verified repository-based workflow. |
+| git-commit.md | Also Org-mode text with a Markdown extension. Convert to real Markdown; retain useful commit-message conventions. |
+| gesso.md | Retain component, Hiccup, theme and application conventions; distinguish framework authoring from downstream app authoring and introduce modern architecture. |
+| live.md | Preserve recurring SSE, swap, continuity and optimism failure modes; reconcile with current managed Live/Choreo semantics. |
+| htmx.md | Preserve practical HTMX guidance; verify the actual pinned version and supported attributes, events and extensions. |
+| biff-context.md | Correct old dependency pins and describe the actual vendored XTDB adapter and relevant boundaries. |
+| ansatz-context.md | Retain exact-proposition and proof-dependency discipline; remove the obsolete v2941–2960 roadmap from permanent guidance. |
+| cljtools/ | Leave binary contents alone. Exclude from normal context publication. |
+
+Missing or insufficiently covered topics include Choreo, application admission
+and assurance, Typed Clojure, proof correspondence, physical execution and
+qualification, and Ygg/Shard testing. Verify these against actual source and
+applicable canonical design rather than inventing new APIs.
+
+## Authority and writing principles
+
+Distinguish the following sources and what they establish:
+
+1. Explicit current maintainer instructions govern the work and delivery.
+2. Canonical design defines intended semantics and requirements.
+3. Exact committed source establishes current implementation.
+4. Tests, proof checks and qualification records establish only the claims and
+   subjects they actually cover.
+5. Prior conversation history explains decisions, open work and intent, but does
+   not establish that a change was installed or proved.
+
+Do not resolve a design/implementation discrepancy by pretending either is
+something it is not. Mark implemented, planned, unverified and obsolete
+material explicitly. Prefer enduring principles and source-navigation guidance
+over snapshot-specific progress reports. Version-specific observations must
+identify their source revision; current versions should be read from the
+verified implementation (e.g. deps.edn), not inferred from old context packets.
+
+Keep context compact enough to read in a fresh conversation. Avoid duplicating
+the entire canonical design or source. Give exact paths, relevant vocabulary,
+invariants, representative examples and warnings. Do not assert that Gesso's
+aspirational end-to-end assurance has already been achieved. Never silently
+weaken a gate or treat a simulated, abstract or offline observation as native
+qualification evidence.
+
+## Retrieval is an early deliverable
+
+Gesso already has a working source publication mechanism:
+`.github/workflows/gesso-source.yml` produces
+`gesso-source-<full commit SHA>` artifacts on application-assurance pushes.
+The archive includes committed source, SHA256SUMS and revision.txt. The
+successful full-archive test used commit
+`2a24e3a55b72664dc7b6d289edb4f5706bf05b94` and artifact 16690405744
+(6.11 MiB). Those identifiers are historical evidence, never retrieval defaults.
+
+Apply the same mechanism to Gessoskill on main, with a small context-only
+snapshot, not a copy of the large uploaded tarball:
+
+- Add a dedicated GitHub Actions workflow on every main push and manual
+  dispatch where supported. Check out the exact event commit and verify it.
+- Package the tracked instructional text, including README, SKILL, this
+  modernization charter, and any future text subdirectories. Use an explicit
+  inclusion policy; never accidentally include cljtools, Git history, build
+  output or private exports. Validate that selected files are regular UTF-8
+  text (reject embedded NUL/binary data and the misnamed nested tar).
+- Publish `gessoskill-context-<full commit SHA>` with a documented archive
+  layout, SHA-256 manifest and revision metadata. Use bounded retention
+  (initially seven days, matching Gesso). Account for the possibility of an
+  expired current-HEAD artifact: provide a documented refresh procedure or
+  a pinned-commit text retrieval fallback. Do not silently fetch an older
+  artifact.
+- Test actual connector discovery, HEAD resolution, artifact lookup,
+  dedicated binary download, local byte access, integrity verification and
+  safe extraction. Check that all required documents are present and that
+  no cljtools binaries are included. Record the observed artifact ID, commit
+  and result, not a claim based only on a green workflow.
+
+The bootstrap must not be circular: a fresh assistant cannot need an artifact
+to discover how to retrieve that artifact. Provide a small directly readable
+root README.md at a stable GitHub location, containing the minimum instructions
+for resolving main, locating the exact artifact, obtaining its ZIP bytes via
+the GitHub connector and verifying/extracting it. Include a short invocation
+that the maintainer can put into the base conversation.
+
+Discover available tools in the current session rather than assuming their
+names will never change. The currently demonstrated operations are GitHub
+fetch (branch and artifact-list API URLs), download_workflow_artifact
+(repo_full_name and artifact_id), and local archive inspection. The existing
+gesso-source-retrieval.md supplies a detailed reference. Prefer a workflow run
+and artifact whose recorded head SHA is exactly the resolved SHA; reject
+expired, absent or ambiguous results. Report inability to obtain bytes honestly.
+
+## Target information architecture
+
+Begin with a small root README.md (onboarding and retrieval), SKILL.md
+(operating contract and reading order), modernization.md (this resumable plan)
+and the existing documents. Keep stable filenames where practical; introduce
+subdirectories only when useful, updating all references in the same commit.
+Avoid gratuitous file moves while conversations still depend on old names.
+
+Separate operational workflow and revision delivery from architecture,
+dependency context, testing/qualification and optional tools. Each topic
+should have one authoritative home. Other documents should link to it rather
+than repeat conflicting copies. Mark historical material as such.
+
+## Ordered work ledger
+
+Each item is a bounded work unit, not a promised number of Gesso revisions.
+Use independent Gessoskill commits. The initial modernization charter does not
+consume a Gesso implementation revision number. A work item can be split when
+needed; related changes (e.g. a file move and reference repair) may be committed
+together to keep the repository coherent. Do not modify Gesso as part of these
+commits without separate instruction.
+
+- [ ] M01 — Recover revision-workflow.md as genuine Markdown. Inspect both
+  nested members. Preserve valid delivery instructions without silently
+  adopting historical revision numbers or obsolete bootstrap steps.
+- [ ] M02 — Add the context-only GitHub Actions publication workflow and
+  minimal root README bootstrap. Publish and actually download the first
+  verified artifact using the connector. This is deliberately early so later
+  work does not depend on repeated manual tar uploads.
+- [ ] M03 — Add SKILL.md and establish required/conditional reading order,
+  scope, authority, branch selection and source acquisition. Reconcile root
+  README and gesso-source-retrieval.md; avoid circular bootstrap.
+- [ ] M04 — Rewrite workflow.md for verified HEAD, exact source inspection,
+  bounded revisions, testing, delivery, installation confirmation and recovery
+  across conversations. Remove the obsolete clipboard-centric contract.
+- [ ] M05 — Modernize revision-workflow.md and git-commit.md. Verify the
+  current ins contract against actual tooling/maintainer instructions:
+  one normal revision per complete delivered file, flat regular members,
+  filename/path encoding, commit messages, numbering and collision handling.
+  Do not hardcode the next Gesso revision or assume generated means installed.
+  Distinguish Gesso tar delivery from authorized direct Gessoskill commits.
+- [ ] M06 — Update Biff and XTDB dependency context. Inspect current deps.edn,
+  vendor/biff-xtdb and relevant exact-version upstream boundaries. Cover
+  graph, effects, transaction authority and correspondence without unsupported
+  claims about dependency versions.
+- [ ] M07 — Update Ansatz context and add Typed Clojure/Recife coverage as
+  needed. Describe actual integration and role separation, pinned versions,
+  proof subjects, assumptions, kernel vs elaboration and independent Lean
+  qualification. Remove stale prospective revision ranges.
+- [ ] M08 — Write Choreo architectural context. Explain declared operations,
+  admission, execution/deployment, authoritative outcomes, coordination,
+  optimistic/provisional state and recovery. Inspect the current canonical
+  design and source; separate intent from current implementation.
+- [ ] M09 — Write application assurance and proof correspondence context.
+  Cover preflight, supported obligation generation, evidence custody,
+  translation/refinement, physical execution, failure boundaries and the
+  distinction between checked claims and unproved obligations.
+- [ ] M10 — Modernize live.md against current SSE, fragment, continuity,
+  optimism and physical execution machinery. Retain actual recurring bugs;
+  do not portray multi-node plans as delivered features.
+- [ ] M11 — Review gesso.md and htmx.md against actual APIs and runtime versions.
+  Preserve useful component authoring, Hiccup, security, rendering, theme,
+  swap and client interaction rules; remove invented or obsolete affordances.
+- [ ] M12 — Document testing, Ygg/Shard, quick gates, qualification and
+  evidence reporting. Explain how to locate and use available offline tools
+  without rebuilding cljtools or claiming a complete dependency environment.
+- [ ] M13 — Add concise conversation handover guidance: source HEAD is
+  acquired separately from predecessor history; require exact identities,
+  verification, recovery of pending revisions and explicit acknowledgement.
+  Private transcript transfer and orchestration remain separate work.
+- [ ] M14 — Cross-document audit and fresh-context onboarding exercise.
+  Reacquire the published current Gessoskill artifact, follow the reading
+  order, retrieve current Gesso HEAD, and recover a development position.
+  Verify links, UTF-8 text, terminology, branch names, version discipline and
+  absence of binary/private content. Resolve contradictions and record any
+  remaining blockers.
+
+## Resumption and verification contract
+
+At the start of each new conversation retrieve current Gessoskill main using
+the bootstrap (or read this file directly via GitHub until M02 is complete).
+Read this charter and the commits since the last known checkpoint. Select the
+first unfinished work item unless the maintainer explicitly reprioritizes it.
+
+Before a change inspect the relevant existing documents and the exact source
+or canonical design needed to support it. Preserve content that remains valid.
+Review the resulting diff and validate references and Markdown/text integrity.
+When changing a workflow, verify the committed definition and observe an
+actual run when possible. Never mark artifact delivery complete on syntax
+alone.
+
+After completing a work item, record its status in this ledger with the
+relevant commit or observed evidence, and report unresolved questions. Do not
+mark a step completed merely because it was proposed or written in a local
+working copy. Keep this file current enough that interruption does not lose
+the plan.
+
+## Completion criteria
+
+Modernization is complete when the existing instructional text has been
+recovered and reconciled, the missing architectural and operational context is
+available, and a fresh assistant can use a short stable bootstrap prompt to
+retrieve the exact current text corpus and Gesso source without manual file
+attachments. Both retrieval paths must have observed end-to-end verification.
+No old binary-toolchain work is required for this completion criterion.
+Outstanding limitations must be explicit rather than hidden behind a successful
+onboarding claim.
