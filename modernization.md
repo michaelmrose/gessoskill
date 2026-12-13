@@ -2,7 +2,8 @@
 
 ## Status and purpose
 
-Status: planned; no modernization changes beyond this charter have been made.
+Status: M01 complete; M02 is next. The original revision-delivery guide has
+been recovered as UTF-8 Markdown. Its operational details await M05 review.
 This document is the durable handover for the modernization effort. If a
 conversation is interrupted, read this file from the current Gessoskill HEAD,
 inspect the intervening commits and resume the first unfinished work item.
@@ -167,9 +168,15 @@ needed; related changes (e.g. a file move and reference repair) may be committed
 together to keep the repository coherent. Do not modify Gesso as part of these
 commits without separate instruction.
 
-- [ ] M01 — Recover revision-workflow.md as genuine Markdown. Inspect both
-  nested members. Preserve valid delivery instructions without silently
-  adopting historical revision numbers or obsolete bootstrap steps.
+- [x] M01 — Recovered revision-workflow.md as genuine Markdown. Inspected
+  both regular members of original Git blob
+  `678256fe24ca8d8ae9e2e6ee990963dfc79c5fa0` (the v900 guide and its commit
+  message, subject `Document standalone revision installation`). Preserved
+  the substantive delivery and installer rules; removed the fixed next
+  revision assignment and labeled the old installer bootstrap historical.
+  The original archive remains in Git history. This ledger update and the
+  repaired guide are committed together. Current installer correspondence
+  and full workflow modernization remain open in M05.
 - [ ] M02 — Add the context-only GitHub Actions publication workflow and
   minimal root README bootstrap. Publish and actually download the first
   verified artifact using the connector. This is deliberately early so later
