@@ -61,7 +61,9 @@ the original Markdown paths. It deliberately excludes cljtools, Git history,
 and non-context files. The publisher selects regular committed .md files
 at the root or under architecture/, dependencies/, docs/, testing/, and
 workflow/, rejects empty or non-text content, and requires the established
-root corpus. Private exports must never be committed to this public repo.
+root corpus. Private exports must never be committed to this public repo. Path and text
+validation are not a privacy scanner; any eligible public Markdown can be
+published. Review the actual committed content before pushing.
 
 Verify the outer digest from GitHub if available, ZIP integrity, unique safe
 member names, exact revision metadata (repository=michaelmrose/gessoskill,
@@ -99,8 +101,9 @@ with zipfile.ZipFile(archive) as z:
             continue
         assert kind in (0, stat.S_IFREG)
         files[i.filename] = z.read(i)
-    meta = dict(line.split("=", 1) for line in
-                files.pop("revision.txt").decode("utf-8").splitlines())
+    meta_lines = files.pop("revision.txt").decode("utf-8").splitlines()
+    assert len(meta_lines) == 3
+    meta = dict(line.split("=", 1) for line in meta_lines)
     assert meta == {"repository": "michaelmrose/gessoskill",
                     "ref": "refs/heads/main", "commit": head}
     expected = {}
@@ -120,7 +123,9 @@ with zipfile.ZipFile(archive) as z:
             ord(c) >= 32 and ord(c) != 127 or c in "\t\r\n" for c in decoded)
     required = {"README.md", "SKILL.md", "modernization.md", "gesso-source-retrieval.md",
                 "revision-workflow.md", "workflow.md", "git-commit.md",
-                "gesso.md", "live.md", "htmx.md", "biff-context.md", "ansatz-context.md"}
+                "gesso.md", "live.md", "htmx.md", "biff-context.md", "ansatz-context.md",
+                "xtdb-context.md", "choreo-context.md", "application-assurance-context.md",
+                "typed-clojure-context.md", "recife-context.md", "testing-context.md", "handover.md"}
     assert {"context/" + n for n in required} <= files.keys()
 
 root = Path(tempfile.mkdtemp(prefix="gessoskill-", dir="/mnt/data"))
@@ -132,8 +137,11 @@ print("Verified context", head, root / "context", len(files), "documents")
 ```
 
 Run with assertions enabled, or replace them with explicit exceptions.
-Report the exact SHA, path and document count. Recheck HEAD if the task requires
-the newest revision.
+Report the exact SHA, path and document count. Require the full 19-document
+baseline above; future intentional additions must be reconciled with the publisher.
+For an independent audit, compare every extracted document's Git blob identity
+(SHA-1 of the bytes prefixed by the Git blob header) to the pinned tree. Recheck
+HEAD if the task requires the newest revision.
 
 ### 4. Expiration and failure
 

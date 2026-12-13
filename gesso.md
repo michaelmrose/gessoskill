@@ -40,7 +40,7 @@ Use HTMX attributes as Clojure keywords:
  :hx-swap "outerHTML"}
 ```
 
-For Gesso components, pass HTMX attrs through `:attrs` unless the component explicitly exposes a more specific option:
+For ordinary unmanaged Gesso components, pass HTMX attrs through `:attrs` unless the component explicitly exposes a more specific option. The following rendering-only example is not a managed protected-operation binding; a real mutation still needs a server-authorized route and applicable CSRF protection:
 
 ```clojure
 (g/button
@@ -863,7 +863,7 @@ When helping with this codebase:
 - prefer existing Gesso components before custom HTML
 - prefer HTMX/OOB/live helpers before custom JavaScript
 - preserve stable behavior-owning wrapper elements
-- ask for component source before guessing a non-obvious component API
+- retrieve and inspect component source before guessing a non-obvious component API
 - state assumptions when source is incomplete
 - avoid pretending unavailable tooling exists
 - prefer complete file replacements for code edits

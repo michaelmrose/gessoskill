@@ -132,9 +132,10 @@ Before using the source:
 Example in Python 3.12+ (replace the path, SHA and optional ZIP digest with observed values):
 
 ```python
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import hashlib
 import io
+import stat
 import tarfile
 import tempfile
 import zipfile
@@ -150,8 +151,11 @@ if outer_digest is not None:
 with zipfile.ZipFile(archive) as z:
     assert z.testzip() is None, 'Corrupt ZIP'
     assert sorted(z.namelist()) == ['SHA256SUMS', 'gesso.tar.gz', 'revision.txt']
-    metadata = dict(line.split('=', 1) for line in
-                    z.read('revision.txt').decode().splitlines())
+    for entry in z.infolist():
+        assert not entry.is_dir() and stat.S_IFMT(entry.external_attr >> 16) in (0, stat.S_IFREG)
+    lines = z.read('revision.txt').decode('utf-8').splitlines()
+    assert len(lines) == 3, 'Unexpected revision metadata'
+    metadata = dict(line.split('=', 1) for line in lines)
     assert metadata == {
         'repository': 'michaelmrose/gesso',
         'ref': 'refs/heads/application-assurance',
@@ -165,7 +169,12 @@ with zipfile.ZipFile(archive) as z:
 root = Path(tempfile.mkdtemp(prefix='gesso-source-', dir='/mnt/data'))
 with tarfile.open(fileobj=io.BytesIO(payload), mode='r:gz') as t:
     members = t.getmembers()
-    assert all(m.name == 'gesso' or m.name.startswith('gesso/') for m in members)
+    assert len({m.name for m in members}) == len(members), 'Duplicate tar member'
+    for m in members:
+        p = PurePosixPath(m.name)
+        assert p.parts and p.parts[0] == 'gesso' and not p.is_absolute()
+        assert '..' not in p.parts and str(p) == m.name
+        assert m.isfile() or m.isdir(), 'Unsupported tar member type'
     t.extractall(root, filter='data')
 
 source = root / 'gesso'
@@ -175,6 +184,9 @@ print('Source directory:', source)
 print('Files:', sum(m.isfile() for m in members))
 ```
 
+This conservative verifier supports the current regular-file/directory archive.
+If a later Git tree includes legitimate symlinks, inspect them explicitly and
+use a separately reviewed extraction contract; do not bypass the refusal.
 If Python lacks the `data` extraction filter, use a supported safe extraction approach instead of extracting unvalidated paths. If assertions are disabled in the execution environment, use explicit exceptions for the checks.
 
 ## 5. Use the verified source correctly
@@ -194,7 +206,9 @@ The source snapshot workflow runs on every push to `application-assurance`, with
 
 If HEAD has changed during retrieval, distinguish a valid snapshot of the earlier observed HEAD from the current HEAD. Resolve the branch again and repeat retrieval if the task requires the newest revision.
 
-GitHub Actions availability, connector access, and artifact retention are external dependencies. If the workflow has not produced a usable artifact for HEAD, the user can inspect https://github.com/michaelmrose/gesso/actions and arrange a successful run. The workflow's manual-dispatch availability may depend on GitHub's default-branch requirements; do not assume dispatch works from every branch. A normal manual attachment remains a fallback.
+GitHub Actions availability, connector access, and artifact retention are external dependencies. If the workflow has not produced a usable artifact for HEAD, the user can inspect https://github.com/michaelmrose/gesso/actions and arrange a successful run. The workflow's manual-dispatch availability may depend on GitHub's default-branch requirements; do not assume dispatch works from every branch. A normal manual attachment remains a fallback if its identity is established.
+For scoped work, exact-commit direct GitHub tree/blob retrieval is another
+fallback; label it as scoped text retrieval, not a verified full source archive.
 
 ## 7. Historical end-to-end verification (not a current HEAD)
 

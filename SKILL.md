@@ -76,7 +76,7 @@ Bootstrap in this order:
    resume the first unfinished work item unless the maintainer redirects it.
 3. For Gesso work, gesso-source-retrieval.md and verified Gesso source.
 4. workflow.md, revision-workflow.md and git-commit.md for development and
-   delivery; read the modernization warnings below before applying them.
+   delivery; apply the current source and installer caveats below.
 5. The relevant normative plan sections and concrete implementation/test
    paths before making semantic or architectural decisions.
 
@@ -93,14 +93,16 @@ to having read its entire contents.
 | Application assurance, correspondence and release | application-assurance-context.md | I, VII, IX–XII |
 | Proofs and typing | ansatz-context.md, typed-clojure-context.md, recife-context.md | I, III, VII, IX–XII |
 | Testing, qualification and release | testing-context.md, current bb.edn and workflows | VIII–XII |
+| Continuation from a predecessor | handover.md and the relevant project ledger | Task-specific |
 
 The modernized [workflow.md](workflow.md) defines the repository-based
 operational loop, revision-state tracking, testing, delivery and handover.
 [revision-workflow.md](revision-workflow.md) and [git-commit.md](git-commit.md)
 now specify numbered delivery, based on the inspected November 5 installer;
 confirm the actual current installed executable where its behavior matters.
-Historical revision numbers and bootstrap steps are not current tasks. Dependency context
-can contain old pins and roadmaps; use current deps.edn and actual adapters.
+Historical revision numbers and bootstrap steps are not current tasks. All
+context pins and source identities are review provenance; use current deps.edn
+and actual adapters rather than assuming any document is current forever.
 Use [testing-context.md](testing-context.md) for current gate selection, Ygg/Shard,
 qualification and offline-tool guidance. Verify actual installed tooling.
 
@@ -219,7 +221,9 @@ and not authority to use a function without inspecting its definition.
 When the maintainer says "next" during numbered development, continue the
 established next bounded revision or finish the pending one; do not jump
 ahead or silently repeat a revision. During this Gessoskill modernization,
-"next" advances the next unfinished ledger item. Preserve resumable state
+"next" advances the next unfinished ledger item, if one exists. After the
+modernization is complete, do not invent M15 or advance Gesso revisions
+without a new authorized task. Preserve resumable state
 and distinguish completed, delivered, installed and verified work.
 
 ## 7. Initial grounding of this contract

@@ -2,7 +2,9 @@
 
 ## Status and purpose
 
-Status: M01–M13 complete; M14 is next. Text-context publication is verified.
+Status: M01–M13 complete; M14 audit corrections committed; final publication
+verification remains. Text-context publication and fresh source retrieval were
+observed at the M13 baseline.
 Conversation handover and explicit recovery acknowledgement are documented.
 Testing, Ygg/Shard, qualification and offline dependency guidance are documented.
 Component, theme, rendering and HTMX context now distinguish generic and managed paths.
@@ -323,10 +325,28 @@ commits without separate instruction.
   absence of binary/private content. Resolve contradictions and record any
   remaining blockers.
 
+  M14 audit at 4881ca6b46c33f7306b2c20133ffa3cad6246345: successful
+  context run 49155901311, artifact 16693408595 (133449 bytes, SHA-256
+  c438d9a0be05366028b4a1b6d2821d5b883da30282b8b83380f6455e98790bce).
+  Executed the README verifier and checked all 19 extracted Markdown blob
+  identities against the exact Git tree; all matched. All relative Markdown
+  file links resolved. Gesso HEAD 2a24e3a55b72664dc7b6d289edb4f5706bf05b94,
+  successful run 49146921837/artifact 16690405744, verified outer and inner
+  SHA-256 and extracted 3465 regular source files. Read accepted R5.1 README
+  and independent acceptance at fe08c4f1fa5c64ef9f666fad12f7b47d7e4fc893.
+  Checked literal source path references (excluded illustrative examples and
+  paths explicitly belonging to other repositories), selected pins, helper
+  definitions, managed swap restrictions, test and exporter entry points.
+  Corrected publication/consumer required corpus from 12 to 19, tightened
+  manifest/archive validation, clarified privacy limits, scoped fallback and
+  post-modernization continuation. Final artifact for these corrections must
+  be verified before marking M14 complete. No private transcript, installed
+  revision or native qualification is inferred from this exercise.
+
 ## Resumption and verification contract
 
 At the start of each new conversation retrieve current Gessoskill main using
-the bootstrap (or read this file directly via GitHub until M02 is complete).
+the bootstrap (or use the documented exact-commit text fallback if unavailable).
 Read this charter and the commits since the last known checkpoint. Select the
 first unfinished work item unless the maintainer explicitly reprioritizes it.
 

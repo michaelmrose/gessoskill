@@ -261,5 +261,5 @@ maintainer's established serial conversation-rotation intent.
 No actual predecessor export format was audited in this work item,
 no private artifact transfer was attempted, and no writer lock,
 automation, connector, storage repository or recovery executor was
-implemented. M14 owns the fresh-context audit; a real private rotation
-and recovery exercise remains a separate project.
+implemented. M14 records the fresh-context audit in modernization.md; a
+real private rotation and recovery exercise remains a separate project.
