@@ -38,9 +38,9 @@ r5-source/whole-plan-reconciliation/08-independent-final-twelve-part-editorial-a
 R4 on main remains historical preservation provenance. Do not infer the
 plan's revision solely from a filename or stale header. An attached combined
 Org publication is usable at its identified scope; check its provenance
-before claiming exact correspondence to the current design. A dedicated
-Gessoplan artifact workflow is not yet established; use the connected
-GitHub text tools or the maintainer's attachment.
+before claiming exact correspondence to the current design. Gessoplan now has a dedicated exact-commit source snapshot workflow; see
+[repository-archives.md](repository-archives.md) for bulk acquisition or
+use the connected GitHub text tools for scoped retrieval.
 
 Conversation history is context for prior decisions, pending work and
 uninstalled revisions, not an implementation snapshot. If a predecessor

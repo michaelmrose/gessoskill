@@ -29,8 +29,8 @@ that never made it into Git, or Git may have advanced after its export.
 The public Gesso source artifact and public Gessoskill context artifact
 are already separate, exact-commit acquisition mechanisms. See
 [README.md](README.md) and [gesso-source-retrieval.md](gesso-source-retrieval.md).
-Gessoplan's accepted design is retrieved separately. Its own snapshot
-publication is not yet established.
+Gessoplan's accepted design is retrieved separately using the exact-commit
+snapshot described in [repository-archives.md](repository-archives.md).
 
 ## 2. Preparing a handover
 

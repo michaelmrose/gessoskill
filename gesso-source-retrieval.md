@@ -4,7 +4,8 @@
 
 This is the Gesso source-acquisition procedure referenced by [SKILL.md](SKILL.md).
 Obtain the Gessoskill context itself through [README.md](README.md). The design
-source is separate: consult Gessoplan r5.1 as described in SKILL.md. Neither
+source is separate: consult Gessoplan r5.1 as described in SKILL.md and
+[repository-archives.md](repository-archives.md). Neither
 this archive nor a conversation transcript substitutes for the normative plan.
 
 When asked to examine, continue developing, or recover the current Gesso implementation, obtain the exact current committed source from GitHub Actions before reasoning about the implementation. The user does not need to manually generate or attach a repository tarball.

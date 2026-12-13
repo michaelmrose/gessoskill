@@ -31,7 +31,9 @@ Repositories:
 - Gessoplan: https://github.com/michaelmrose/gessoplan, branch `r5.1` (accepted
   design, per its README and independent final editorial acceptance); resolve
   current HEAD and inspect relevant normative sections. R4 on main is historical
-  preservation provenance. No Gessoplan artifact workflow is assumed.
+  preservation provenance. At the modernization baseline no Gessoplan artifact
+  workflow was assumed; the subsequent archive extension is documented in
+  [repository-archives.md](repository-archives.md).
 
 Gessoskill is the operational and architectural onboarding context for AI-assisted
 Gesso development. It should let a fresh conversation acquire its instructions,
@@ -388,3 +390,12 @@ attachments. Both retrieval paths must have observed end-to-end verification.
 No old binary-toolchain work is required for this completion criterion.
 Outstanding limitations must be explicit rather than hidden behind a successful
 onboarding claim.
+
+## Post-modernization extension — full repository snapshots
+
+The maintainer separately requested full archive workflows for Gessoplan and
+Gessoskill. Added Gessoplan r5.1 source publication at
+`a75d7ec538bc51af04435267f3818f508d0d3212` and a separate full-source workflow
+on Gessoskill main. The existing lightweight context workflow remains the
+onboarding default. This is an extension outside the completed M01–M14 ledger;
+no canonical design, Gesso implementation or binary tooling changes are made.

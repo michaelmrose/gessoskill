@@ -155,6 +155,13 @@ file at that exact commit and check against the tree's blob identities; clearly
 label this as direct text retrieval rather than verified artifact acquisition.
 Do not use an older artifact or a mixed set of moving-branch files.
 
+## Complete repository archives
+
+For bulk acquisition of Gessoplan r5.1 or the complete Gessoskill repository
+(including tracked cljtools), use [repository-archives.md](repository-archives.md).
+Gessoskill now publishes a separate full-source snapshot on every main push.
+The small text-context artifact above remains the default for onboarding.
+
 ## Reading order and source authority
 
 Read [SKILL.md](SKILL.md) next: it defines the operating contract, task-specific

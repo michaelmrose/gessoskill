@@ -1,0 +1,43 @@
+name: Gessoskill source snapshot
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out exact revision
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Package committed source and checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p "$RUNNER_TEMP/gessoskill-source"
+          git archive --format=tar --prefix=gessoskill/ "$GITHUB_SHA" | gzip -n > "$RUNNER_TEMP/gessoskill-source/gessoskill.tar.gz"
+          cd "$RUNNER_TEMP/gessoskill-source"
+          sha256sum gessoskill.tar.gz > SHA256SUMS
+          printf 'repository=%s\nref=%s\ncommit=%s\n' "$GITHUB_REPOSITORY" "$GITHUB_REF" "$GITHUB_SHA" > revision.txt
+          gzip -t gessoskill.tar.gz
+          sha256sum -c SHA256SUMS
+
+      - name: Publish revision-addressed source snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: gessoskill-source-${{ github.sha }}
+          path: ${{ runner.temp }}/gessoskill-source/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+          overwrite: true
