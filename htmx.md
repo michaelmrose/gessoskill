@@ -1,6 +1,6 @@
-# HTMX / Biff / Hiccup / Gesso Working Context
+# HTMX 2 — Gesso markup and physical integration context
 
-This is a pasteable context packet for future chats helping with Clojure web apps that use Biff, Hiccup/Rum, HTMX 2.x, and Gesso/Gessokit. It is not a complete HTMX reference. It is a compact, project-specific guide meant to prevent bad HTMX advice, especially accidental HTMX 4 suggestions and recurring swap/SSE bugs.
+Read [SKILL.md](SKILL.md), [gesso.md](gesso.md) and [live.md](live.md). Ordinary HTMX examples do not automatically satisfy the stricter managed Live/Choreo acquisition and operation contracts. Inspect exact source and loaded assets before changing a boundary.
 
 ## Scope
 
@@ -21,7 +21,7 @@ Avoid suggesting:
 
 Use HTMX 2.x names and behavior.
 
-Known project runtime examples have used:
+Current Gesso deps.edn and selected Chromium/Claim resource paths establish HTMX 2.0.7 and SSE extension 2.2.4 through WebJars. Selected fixtures serve local resource bytes; do not replace them with CDN scripts in qualification. Historical downstream examples used these CDN versions, but WS 2.0.2 and hyperscript 0.9.14 are not established here as current pinned qualification assets:
 
 ```html
 <script src="https://unpkg.com/htmx.org@2.0.7"></script>
@@ -156,7 +156,6 @@ Example:
 Core request attrs:
 
 ```clojure
-:gx-get     ; typo: do not use
 :hx-get
 :hx-post
 :hx-put
@@ -238,7 +237,7 @@ Use `hx-select-oob` when a normal response should also select OOB fragments:
 
 ## Attribute Inheritance in HTMX 2
 
-Most HTMX attrs inherit in HTMX 2. This is useful but can produce surprising behavior.
+Many HTMX attrs inherit in HTMX 2. This is useful but can produce surprising behavior. The following is ordinary HTMX reference guidance, not a verified full inheritance inventory of the pinned JS. Check exact attribute documentation and physical DOM behavior when it matters.
 
 Attributes that commonly inherit include:
 
@@ -347,7 +346,7 @@ OOB swaps let one response update elements outside the normal target.
 Prefer Gesso OOB helpers when available:
 
 ```clojure
-(g/with-oob node {:swap :outerHTML})
+(g/with-oob node :outerHTML)
 (g/oob-inner-html "target-id" ...)
 (g/oob-outer-html "target-id" node)
 (g/oob-replace "target-id" node)
@@ -355,20 +354,7 @@ Prefer Gesso OOB helpers when available:
 (g/oob-delete "target-id")
 ```
 
-Depending on the Gesso namespace/version, lower-level helpers may include names like:
-
-```clojure
-with-oob
-replace-oob
-inner-oob
-append-oob
-prepend-oob
-before-oob
-after-oob
-delete-oob
-```
-
-Use source as authoritative for exact exported names.
+Actual generic exports in gesso.htmx and gesso.core: with-oob, oob-attrs, oob-wrapper, oob-inner-html, oob-outer-html, oob-replace, oob-beforeend, oob-afterbegin, oob-beforebegin, oob-afterend, oob-delete. with-oob takes (node swap) or (target swap node); oob-wrapper takes (tag target swap & children). These helpers do not prove a managed effect's admissibility.
 
 OOB is good for:
 
@@ -422,7 +408,7 @@ A very important failure mode: replacing the SSE owner may close the connection 
 
 ## Gesso Live / SSE Pattern
 
-For live fragments, preserve a stable outer root that owns HTMX/SSE/live/continuity attrs.
+For ordinary unmanaged automatic live fragments, preserve a stable outer root that owns HTMX/SSE/live/continuity attrs. Managed fragments use actual Gesso managed refresh attrs and adapter scheduling; do not wire SSE directly to GET in a way that bypasses the coordinator.
 
 Preferred shape:
 
@@ -550,7 +536,7 @@ If an area intentionally renders user-generated HTML, prevent HTMX from processi
  user-rendered-content]
 ```
 
-Do not use HTMX 4’s `hx-ignore` unless the project has upgraded to HTMX 4.
+Do not use HTMX 4’s `hx-ignore` unless the project has upgraded to HTMX 4. `hx-disable` disables HTMX processing, not general script execution, event handlers or unsafe URLs. Escape or sanitize untrusted HTML separately; it is not an XSS sandbox. Authentication, CSRF, domain authorization and transaction guards remain mandatory at their own boundaries.
 
 ## Indicators, Disabled Elements, and Sync
 
@@ -579,7 +565,7 @@ Use `hx-sync` to control concurrent requests:
 {:hx-sync "this:abort"}
 ```
 
-For mobile tap storms and double-submit protection, `closest form:drop` is often useful.
+For mobile tap storms and double-submit protection, `closest form:drop` is often useful. This is client scheduling, not authoritative command deduplication or proof that concurrent server effects cannot occur.
 
 ## Optimistic UI
 
@@ -692,5 +678,17 @@ When helping with this codebase:
 - Prefer Gesso helpers and OOB helpers when available.
 - Preserve stable behavior-owning roots.
 - Replace inner targets, not roots that own SSE/live/continuity behavior.
-- Ask for source when exact Gesso component or live helper APIs matter.
+- Retrieve and inspect exact Gesso source when component or Live helper APIs matter.
 - Do not pretend to have REPL, test, browser, filesystem, or server access unless tools are actually available in the current chat.
+
+## Managed physical contract (current Gesso)
+
+The canonical gesso.http/html-response guard validates Hiccup before serialization when installed by managed startup. Do not bypass it with raw HTML. A generic HX-Request header, HX-Trigger, 200 response or DOM event is not authority. Preserve server status semantics and the managed response contract rather than globally converting failures to 200.
+
+The portable gesso.live.acquisition/replacement-spec? supports only innerHTML or outerHTML with a narrow modifier whitelist (swap:0 variants, transition:false, ignoreTitle:true, focus-scroll:false and permitted settle durations). show:none, arbitrary delayed swaps, nested/OOB effects and direct SSE triggers are not automatically admitted by this profile. Validate inherited attrs, effective configuration, actual target instance, owner, request generation, progression and physical completion at the installed managed boundary. See live.md for acquisition, installation and adoption distinctions.
+
+Protocol-v3 optimism uses inert server annotation, :choreo/op capability binding, configRequest injection of __gesso_live_optimistic_command, cancellable beforeRequest admission, beforeSend physical handoff and XHR-correlated settlement. Do not install competing document listeners or invent a terminal rejection for a missing response. The actual browser.core and optimistic_htmx namespaces own the bridge; browser.adapter owns semantic scheduling and retirement. Opaque DOM resources remain in the shell. Read actual operation and recovery contracts before changing these paths.
+
+## Review provenance
+
+M11 verified selected HTMX/SSE dependency and resource locators at Gesso application-assurance 2a24e3a55b72664dc7b6d289edb4f5706bf05b94 (deps.edn, Chromium integration and Claim startup/asset paths), generic OOB/helper signatures and HTTP guard, and cross-reconciled the managed constraints documented in live.md. Ordinary HTMX reference advice is retained from the historical guide; no full upstream JS audit, resolved asset-byte verification, browser run or migration to HTMX 4 was performed. Use pinned source/runtime for exact semantics and qualify actual loaded assets where required.

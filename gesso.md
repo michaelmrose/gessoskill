@@ -1,6 +1,6 @@
-# Gesso Working Context for Future Chats
+# Gesso — component, rendering and application authoring context
 
-This document is a pasteable context packet for future chats that need to help write Clojure web applications using Biff, Hiccup, HTMX 2.x, and Gesso/Gessokit. It is not formal public documentation. Its purpose is to give the assistant enough working memory to produce code that fits this project without needing the whole Gesso source dump.
+Read [SKILL.md](SKILL.md) and acquire exact current Gesso source using [gesso-source-retrieval.md](gesso-source-retrieval.md). This downstream guide does not replace actual source. See [live.md](live.md), [choreo-context.md](choreo-context.md), [application-assurance-context.md](application-assurance-context.md) and [htmx.md](htmx.md) for managed application contracts. Ordinary component examples describe rendering, not admission or protected operation authority.
 
 ## Core Stack and Style
 
@@ -72,7 +72,7 @@ The canonical form accepts an options map followed by explicit children.
   "Claimed")
 ```
 
-More complex components may expose public subcomponents, such as alert title/content, card header/content/footer, dialog pieces, menu items, tab triggers/panels, etc. Do not invent subcomponent names; if the API is not known, ask for the component source.
+More complex components may expose public subcomponents, such as alert title/content, card header/content/footer, dialog pieces, menu items, tab triggers/panels, etc. Do not invent subcomponent names; if the API is not known, retrieve and inspect the component source.
 
 Common options across many components:
 
@@ -84,7 +84,7 @@ Common options across many components:
 - `:class` — extra classes merged with component defaults.
 - `:attrs` — raw HTML/HTMX/ARIA/data attributes passed to the relevant element.
 
-Do not assume every component supports every option. For exact APIs, use known source or ask for the component source.
+Do not assume every component supports every option. For exact APIs, use known source or retrieve and inspect the component source.
 
 ## App-Local Gesso-Style Components
 
@@ -191,7 +191,7 @@ Main entry point:
 
 Attach hyperscript to Hiccup through the `:_` attribute.
 
-Use `merge-script-attr` when adding script behavior to attrs so existing behavior is preserved instead of overwritten.
+Despite its name, `gesso.hyperscript/merge-script-attr` associates a non-nil script into `:_`, replacing any existing script. Compose compatible scripts explicitly using the owning component's actual script-composition convention before attachment.
 
 Use stable `data-*` attributes from `attr.clj` as script targets. Avoid fragile selectors based on incidental class names or DOM position.
 
@@ -290,7 +290,7 @@ Important exported groups:
 - `oob-beforeend`
 - `oob-delete`
 
-If a component API is unclear, ask for its source instead of guessing.
+If a component API is unclear, retrieve and inspect its source instead of guessing.
 
 ## Component Inventory and Basic APIs
 
@@ -363,7 +363,7 @@ Known API pattern:
   [:span "Delete"])
 ```
 
-Known options from prior context:
+Options confirmed in button.clj:
 
 - `:text`
 - `:variant` — commonly `:default`, `:primary`, `:secondary`, `:outline`, `:ghost`, `:link`, `:destructive`
@@ -394,7 +394,7 @@ Known API pattern:
                      :hx-trigger "change"}})
 ```
 
-Likely options from prior notes:
+Options confirmed in checkbox.clj:
 
 - `:id`
 - `:name`
@@ -404,7 +404,7 @@ Likely options from prior notes:
 - `:required?`
 - `:attrs`
 
-Ask for source before relying on subtler behavior.
+The implementation merges raw attrs before its structural `:data-checkbox` and supplied semantic props; explicitly provided id/name/value/checked/disabled?/required? can override raw attrs. Inspect exact precedence.
 
 ### Other Component Files Present
 
@@ -461,7 +461,7 @@ toaster/scripts.clj
 toolbar.clj
 ```
 
-Use this list to avoid inventing components. If exact API matters, ask for the relevant source file.
+Use this list to avoid inventing components. If exact API matters, retrieve and inspect the relevant source file.
 
 ## Theme and Semantic CSS
 
@@ -471,7 +471,10 @@ Gesso generated CSS uses theme axes on the `html` element:
 - `data-density`
 - `data-typography`
 - `data-shape`
+- `data-color-theme-mode` (not `data-theme-mode`, despite old examples in the theme docstring)
 - dark mode via `html.dark`
+
+`g/html-theme-attrs` and `g/theme-head` produce root attrs and default meta elements; `g/theme` returns Biff-compatible `:base/html-attrs` and `:base/head`. Axis sequences become space-separated tokens. `resources/public/js/gesso-theme.js` handles the `gesso:theme` document event, with detail keys `colorTheme` (or `theme`), `density`, `typography`, `shape`, and `mode` (including `toggle`), and resolves system dark preference. Do not infer persistence or authority from a client theme event. `bb themes` reads `resources/themes` and writes `resources/public/gesso/themes.css`; semantic utilities are in `resources/gesso/theme-utilities.css`. Inspect downstream build configuration instead of assuming the former app-themes.css path.
 
 Prefer semantic classes and CSS variables over one-off inline styling.
 
@@ -669,7 +672,9 @@ If doing heavy visual/CSS work, it may be useful to paste the generated CSS too.
 
 Use `html-response` for standard HTMX endpoints returning fragments.
 
-Use `no-content` for actions that should not swap visible content.
+Use `no-content` for ordinary actions whose contract permits an empty 204. A managed operation must not discard required command correlation, outcome or acquisition obligations.
+
+`gesso.http/html-response` takes one Hiccup body and returns a 200 Ring response with Rum static markup. When `*html-response-preflight*` is dynamically bound, it checks the exact body before serialization; nil/false rejects and exceptions propagate. `with-html-response-preflight` composes nested guards outer-first. The hook cannot rewrite the body. No guard is installed by the ordinary helper itself. Managed startup must bind the canonical application guard and actually install the guarded route/handler. Raw serialized responses, substituted handlers and alternate renderers can bypass this seam unless independently mediated. Do not fix rejected canonical rendering by bypassing the guard.
 
 `gesso.htmx` provides out-of-band swap helpers:
 
@@ -701,7 +706,7 @@ Typical pattern:
 4. Render a stable error container.
 5. On server rejection, return `render-oob-errors` or `render-oob-error-map`.
 
-Server validation is truth. Client validation is UX.
+Client validation is UX. Server schema validation checks admitted value constraints; business guards, authorization and protected transaction incorporation remain separate. `field-plan` takes schema, direct field key and error-container ID; returns attrs, script and extracted constraints. Merge scripts using the actual field/control composition path, not the replacement-only `merge-script-attr` helper.
 
 Known validation helpers:
 
@@ -885,3 +890,13 @@ For the phone auth effort:
 Phone auth should be declarative to use: configure routes, redirects, code length/TTL/rate limits, and injected auth functions.
 
 Reusable app-local components should be designed so they can later be promoted to Gesso: pure rendering, explicit options, stable data attrs, theme tokens, and injected side-effect functions for app-specific behavior.
+
+## Current form and managed-operation boundaries
+
+The actual `gesso.core` facade exports ordinary form helpers from `gesso.components.form.core`; Live helpers commented out in the facade are not exports. Use `[gesso.live.core :as live]` for Live/optimistic UI. Ordinary `g/form` takes ctx, opts and children and accepts :get, :to (POST shorthand), :post, :put, :patch, :delete and :target/:swap/:trigger/:include/:indicator/:sync/:confirm/:select/:push-url options. It is a real form, not a field generator. CSRF defaults off for GET and on otherwise; token lookup supports :anti-forgery-token and :biff/anti-forgery-token. `g/post-form` delegates to form; `g/post-button` takes ctx, opts/children and creates an inline form with a submit button and separate form/button attrs. Ordinary g/button still defaults to type=button. Do not confuse the plain form helper with the Live operation-bound helper. Use the actual gesso.live.ui capability binding, :choreo/op and checked render context for managed operations. Missing capability/plan/route is a construction defect, not grounds for a raw hx-post fallback. A button, client ID, hidden input, disabled state or anti-forgery token alone is not business authority.
+
+Actual OOB signatures: (with-oob node swap), (with-oob target swap node), (oob-wrapper tag target swap & children), (oob-outer-html node) or (oob-outer-html target node). oob-replace aliases oob-outer-html. These generic helpers do not authorize OOB within a restricted managed single-target acquisition.
+
+## Source and review scope
+
+M11 compared the previous guide with Gesso application-assurance 2a24e3a55b72664dc7b6d289edb4f5706bf05b94: actual core facade, util, HTTP/OOB, theme and script, button/badge/checkbox/alert, form, page/text/icon, validation and hyperscript source; theme utilities and build task. Existing component and HumanHelp suggestions remain conventions, not a complete audit of each component or current HumanHelp implementation. Inspect exact component, attr, scripts and tests before changing its contract. No execution, visual tests or qualification was performed. Resolve new HEAD rather than using this historical review identity as a retrieval default.

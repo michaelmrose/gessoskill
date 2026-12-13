@@ -2,7 +2,8 @@
 
 ## Status and purpose
 
-Status: M01–M10 complete; M11 is next. Text-context publication is verified.
+Status: M01–M11 complete; M12 is next. Text-context publication is verified.
+Component, theme, rendering and HTMX context now distinguish generic and managed paths.
 Live guidance now distinguishes ordinary delivery, managed acquisition and durable publication.
 Application assurance, correspondence and release boundaries are documented.
 Choreo architecture and portable implementation navigation are documented.
@@ -286,9 +287,15 @@ commits without separate instruction.
   authoritative progression, adoption and debt. Multi-node remains design
   history, not an implementation claim. Updated Choreo cross-reference.
   No full body audit, tests or physical qualification claimed.
-- [ ] M11 — Review gesso.md and htmx.md against actual APIs and runtime versions.
-  Preserve useful component authoring, Hiccup, security, rendering, theme,
-  swap and client interaction rules; remove invented or obsolete affordances.
+- [x] M11 — Updated gesso.md and htmx.md against Gesso
+  2a24e3a55b72664dc7b6d289edb4f5706bf05b94. Inspected facade, utilities,
+  selected component/form, theme, validation, hyperscript and HTTP/OOB
+  source, local theme CSS/build and selected HTMX/SSE WebJar locators.
+  Corrected with-oob arities, replacement-only merge-script-attr, theme
+  mode attribute and current build output; distinguished plain forms and
+  managed operation binding, pre-serialization guard and restricted swap
+  semantics. Preserved ordinary authoring and debugging guidance with
+  scope warnings. No full upstream JS/component audit or browser execution.
 - [ ] M12 — Document testing, Ygg/Shard, quick gates, qualification and
   evidence reporting. Explain how to locate and use available offline tools
   without rebuilding cljtools or claiming a complete dependency environment.

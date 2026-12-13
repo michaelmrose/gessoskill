@@ -9,7 +9,7 @@ Read [SKILL.md](SKILL.md) for evidence authority, [choreo-context.md](choreo-con
 for protocol meaning, [xtdb-context.md](xtdb-context.md) for authoritative
 transactions and bases, [application-assurance-context.md](application-assurance-context.md)
 for construction and physical correspondence, and [htmx.md](htmx.md) for
-low-level markup (pending M11 review). This guide preserves recurring
+low-level markup. This guide preserves recurring
 troubleshooting lessons while distinguishing actual supported mechanisms
 from the richer intended R5.1 contract.
 
