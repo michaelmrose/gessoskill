@@ -93,10 +93,10 @@ to having read its entire contents.
 | Proofs, typing and assurance | ansatz-context.md (partial) | I, III, VII, IX–XII |
 | Testing, qualification and release | current bb.edn, workflows, relevant source reports | VIII–XII |
 
-During modernization, workflow.md still contains obsolete clipboard-centric
-instructions and incorrectly asserts that the assistant is the source of
-truth. Do not follow that assertion. The v900 revision-workflow.md is recovered
-historical text pending M05 installer verification; its fixed historical
+The modernized [workflow.md](workflow.md) defines the repository-based
+operational loop, revision-state tracking, testing, delivery and handover.
+The v900 revision-workflow.md is recovered historical text pending M05
+installer verification; its fixed historical
 examples and bootstrap instructions are not current tasks. Dependency context
 can contain old pins and roadmaps; use current deps.edn and actual adapters.
 Missing dedicated Choreo, application-assurance, typed and test context will

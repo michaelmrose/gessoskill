@@ -2,9 +2,10 @@
 
 ## Status and purpose
 
-Status: M01–M03 complete; M04 is next. The text-context publication mechanism
-is verified. SKILL.md now defines the operating contract and required reading
-order. The recovered revision-delivery guide awaits M05 review.
+Status: M01–M04 complete; M05 is next. The text-context publication mechanism
+is verified. SKILL.md defines the operating contract; workflow.md defines the
+repository-based development loop. The recovered revision-delivery guide
+awaits M05 review.
 This document is the durable handover for the modernization effort. If a
 conversation is interrupted, read this file from the current Gessoskill HEAD,
 inspect the intervening commits and resume the first unfinished work item.
@@ -206,9 +207,15 @@ commits without separate instruction.
   Preserved scope distinctions and warned against obsolete workflow claims
   until M04/M05. No full design audit, dependency qualification or Gesso
   implementation changes are claimed. See SKILL.md section 7 for provenance.
-- [ ] M04 — Rewrite workflow.md for verified HEAD, exact source inspection,
-  bounded revisions, testing, delivery, installation confirmation and recovery
-  across conversations. Remove the obsolete clipboard-centric contract.
+- [x] M04 — Replaced the clipboard-centric workflow.md with the verified
+  repository-based development loop. Preserved complete-file delivery and
+  bounded revision discipline; distinguished remote, local, pending and
+  installed state, test subjects and handover obligations. Checked current
+  Gesso bb.edn, initial test-runner definitions and recent commits at
+  2a24e3a55b72664dc7b6d289edb4f5706bf05b94; documented actual gate distinctions
+  without claiming test execution. Updated SKILL.md to remove its obsolete
+  workflow warning. M05 installer verification and M12 detailed testing
+  guidance remain open. No Gesso source or cljtools modifications.
 - [ ] M05 — Modernize revision-workflow.md and git-commit.md. Verify the
   current ins contract against actual tooling/maintainer instructions:
   one normal revision per complete delivered file, flat regular members,
