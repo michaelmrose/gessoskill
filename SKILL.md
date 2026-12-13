@@ -89,7 +89,7 @@ to having read its entire contents.
 | Components, Hiccup, theme, HTMX | gesso.md, htmx.md | V–VIII |
 | Live, acquisition, optimism, recovery | live.md, htmx.md | II, IV–VI, VIII, X |
 | Business rules, FX, authorization, XTDB | biff-context.md, xtdb-context.md | I, II, IV, VII, X |
-| Choreo and projection | live.md (partial); inspect Choreo source | II–VI |
+| Choreo and projection | choreo-context.md, live.md | II–VI |
 | Proofs, typing and assurance | ansatz-context.md, typed-clojure-context.md, recife-context.md | I, III, VII, IX–XII |
 | Testing, qualification and release | current bb.edn, workflows, relevant source reports | VIII–XII |
 
@@ -100,7 +100,7 @@ now specify numbered delivery, based on the inspected November 5 installer;
 confirm the actual current installed executable where its behavior matters.
 Historical revision numbers and bootstrap steps are not current tasks. Dependency context
 can contain old pins and roadmaps; use current deps.edn and actual adapters.
-Missing dedicated Choreo, application-assurance and test context will
+Missing dedicated application-assurance and test context will
 be added by the modernization ledger. Do not invent them or assume they exist.
 
 ## 4. Architectural invariants to preserve

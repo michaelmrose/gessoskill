@@ -2,7 +2,8 @@
 
 ## Status and purpose
 
-Status: M01–M07 complete; M08 is next. Text-context publication is verified.
+Status: M01–M08 complete; M09 is next. Text-context publication is verified.
+Choreo architecture and portable implementation navigation are documented.
 Ansatz/Lean, Typed Clojure and Recife context now distinguish their subjects.
 Biff and XTDB context now describe the current pins and source-pinned adapter.
 SKILL.md defines the operating contract; workflow.md defines the development
@@ -252,10 +253,16 @@ commits without separate instruction.
   exact-subject Lean theorems, finite exploration and physical transfer. Kept
   historical upstream Ansatz navigation with explicit version caveats. No
   fresh proof/test execution or upstream artifact audit claimed.
-- [ ] M08 — Write Choreo architectural context. Explain declared operations,
-  admission, execution/deployment, authoritative outcomes, coordination,
-  optimistic/provisional state and recovery. Inspect the current canonical
-  design and source; separate intent from current implementation.
+- [x] M08 — Added choreo-context.md and reconciled SKILL.md reading order.
+  Consulted selected normative R5.1 sections in Parts II–VI at
+  fe08c4f1fa5c64ef9f666fad12f7b47d7e4fc893 and actual Choreo namespace
+  descriptions/public function inventory, artifact/registry definitions,
+  reference approval example and relevant tree paths at Gesso
+  2a24e3a55b72664dc7b6d289edb4f5706bf05b94. Distinguished six global
+  operations and seven projected kinds, knowledge/authority, structural
+  and witness correspondence, intended operation admission, outcomes,
+  provisional state and recovery. Documented scope rather than claiming
+  a full source audit, physical correspondence or new test/proof results.
 - [ ] M09 — Write application assurance and proof correspondence context.
   Cover preflight, supported obligation generation, evidence custody,
   translation/refinement, physical execution, failure boundaries and the
