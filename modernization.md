@@ -2,7 +2,8 @@
 
 ## Status and purpose
 
-Status: M01–M12 complete; M13 is next. Text-context publication is verified.
+Status: M01–M13 complete; M14 is next. Text-context publication is verified.
+Conversation handover and explicit recovery acknowledgement are documented.
 Testing, Ygg/Shard, qualification and offline dependency guidance are documented.
 Component, theme, rendering and HTMX context now distinguish generic and managed paths.
 Live guidance now distinguishes ordinary delivery, managed acquisition and durable publication.
@@ -308,10 +309,13 @@ commits without separate instruction.
   custody and lane-specific offline dependencies. Local PATH and cljtools
   archive member inventory checked; missing native tools, no test execution
   or installed-tool qualification. No binary or implementation changes.
-- [ ] M13 — Add concise conversation handover guidance: source HEAD is
-  acquired separately from predecessor history; require exact identities,
-  verification, recovery of pending revisions and explicit acknowledgement.
-  Private transcript transfer and orchestration remain separate work.
+- [x] M13 — Added handover.md and reconciled README, SKILL, workflow and
+  source-retrieval cross-references. Defined independent source/design/history
+  identities, exact pending revision custody, predecessor export interpretation,
+  fresh HEAD reconciliation, recovery acknowledgement and serial cutover.
+  Based on the exact prior Gessoskill revision and established maintainer
+  workflow. No private transfer, actual JSON schema audit or automation
+  implementation performed; those remain separate work.
 - [ ] M14 — Cross-document audit and fresh-context onboarding exercise.
   Reacquire the published current Gessoskill artifact, follow the reading
   order, retrieve current Gesso HEAD, and recover a development position.

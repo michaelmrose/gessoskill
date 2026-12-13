@@ -44,8 +44,8 @@ GitHub text tools or the maintainer's attachment.
 
 Conversation history is context for prior decisions, pending work and
 uninstalled revisions, not an implementation snapshot. If a predecessor
-handover is supplied, recover its outstanding obligations and reconcile them
-with the current committed repository. Never silently substitute an older
+handover is supplied, follow [handover.md](handover.md), recover its outstanding
+obligations and reconcile them with the current committed repository. Never silently substitute an older
 artifact, combine incompatible revisions or invent a local path. State
 missing inputs, retrieval failures and unverified scope explicitly.
 

@@ -156,3 +156,8 @@ ledger. For implementation work, [gesso-source-retrieval.md](gesso-source-retrie
 defines how to acquire the current Gesso application-assurance source. Consult
 the relevant accepted design on [Gessoplan r5.1](https://github.com/michaelmrose/gessoplan/tree/r5.1).
 The plan is the intended architecture, not a claim of implementation completion.
+
+For continuation from a previous conversation, follow [handover.md](handover.md)
+to reconcile its private predecessor history, pending deliveries and actual
+current repository state. The public context and source artifacts do not
+contain the predecessor export.

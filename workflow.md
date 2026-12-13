@@ -281,9 +281,10 @@ Include at least:
 - The next concrete bounded action and any maintainer decisions still needed.
 
 Keep private chat history and locally sensitive information out of public
-Gessoskill and Gesso repositories. The mechanics of predecessor transcript
-transfer and automation are separate work (M13). No public snapshot is
-authorization to publish private history.
+Gessoskill and Gesso repositories. [handover.md](handover.md) specifies
+predecessor recovery and acknowledgement. Private transcript transfer and
+rotation automation remain separate work. No public snapshot is authorization
+to publish private history.
 
 A new conversation must reconcile the handover with fresh verified repository
 state before resuming. Report conflicts and missing files; never claim to

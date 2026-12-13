@@ -184,7 +184,7 @@ If Python lacks the `data` extraction filter, use a supported safe extraction ap
 - Use the GitHub connector for commit history, branch comparisons, and checking or changing remote files. Before making changes, verify the target branch HEAD again; the earlier snapshot may have become stale.
 - Preserve the user's existing Gesso revision, testing, packaging, and commit workflows. This retrieval mechanism replaces manual source archive transfer, not those development conventions.
 - A successfully generated snapshot establishes source availability, not proof qualification, test success, or release readiness. The qualification workflows run independently.
-- Conversation continuity is separate: the source archive does **not** contain the preceding ChatGPT conversation JSON. Obtain that through the user's designated handover mechanism. Never publish private conversation histories into the public Gesso repository.
+- Conversation continuity is separate: the source archive does **not** contain the preceding ChatGPT conversation JSON. Obtain that through the user's designated handover mechanism and reconcile it as described in [handover.md](handover.md). Never publish private conversation histories into the public Gesso repository.
 
 Report the verified repository, branch, exact commit and local extraction directory. If any required step fails, identify the specific failure and do not proceed as if verification succeeded.
 
