@@ -1,0 +1,28 @@
+name: Gessoskill context snapshot
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Package exact committed text
+        run: python3 .github/scripts/publish-context.py "$GITHUB_SHA" "$RUNNER_TEMP/gessoskill-context"
+      - name: Publish context snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: gessoskill-context-${{ github.sha }}
+          path: ${{ runner.temp }}/gessoskill-context/
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true

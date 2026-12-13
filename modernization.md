@@ -2,8 +2,9 @@
 
 ## Status and purpose
 
-Status: M01 complete; M02 is next. The original revision-delivery guide has
-been recovered as UTF-8 Markdown. Its operational details await M05 review.
+Status: M01 complete; M02 publication and bootstrap implemented, awaiting
+observed artifact verification. The recovered revision-delivery guide awaits
+M05 review.
 This document is the durable handover for the modernization effort. If a
 conversation is interrupted, read this file from the current Gessoskill HEAD,
 inspect the intervening commits and resume the first unfinished work item.
@@ -180,7 +181,9 @@ commits without separate instruction.
 - [ ] M02 — Add the context-only GitHub Actions publication workflow and
   minimal root README bootstrap. Publish and actually download the first
   verified artifact using the connector. This is deliberately early so later
-  work does not depend on repeated manual tar uploads.
+  work does not depend on repeated manual tar uploads. Implementation: root
+  README.md, .github/workflows/gessoskill-context.yml and
+  .github/scripts/publish-context.py; end-to-end verification pending.
 - [ ] M03 — Add SKILL.md and establish required/conditional reading order,
   scope, authority, branch selection and source acquisition. Reconcile root
   README and gesso-source-retrieval.md; avoid circular bootstrap.

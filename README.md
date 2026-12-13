@@ -1,0 +1,156 @@
+# Gessoskill
+
+Operational and architectural context for AI-assisted Gesso development.
+This public repository is the onboarding corpus, not the Gesso implementation
+or a private conversation history store. Modernization is tracked in
+[modernization.md](modernization.md).
+
+## Bootstrap from a fresh conversation
+
+The maintainer can simply say:
+
+> Read the root README of michaelmrose/gessoskill on main and follow its
+> exact-HEAD context artifact retrieval procedure. Read the recovered
+> instructions and retrieve Gesso using gesso-source-retrieval.md.
+
+Read this README directly through the GitHub connector; an archive is not
+required to discover the retrieval process.
+
+### 1. Resolve and locate
+
+Discover the connected GitHub fetch and binary artifact download operations.
+Fetch https://api.github.com/repos/michaelmrose/gessoskill/branches/main and
+record the full commit.sha as H. Fetch the artifact collection:
+
+```text
+https://api.github.com/repos/michaelmrose/gessoskill/actions/artifacts?name=gessoskill-context-<H>
+```
+
+Replace <H> with the exact SHA. Choose a non-expired artifact named exactly
+gessoskill-context-<H>, with workflow_run.head_sha equal to H and
+workflow_run.head_branch equal to main. Check that its producing workflow,
+Gessoskill context snapshot (.github/workflows/gessoskill-context.yml),
+succeeded. Resolve multiple matches using the successful run; follow
+pagination as necessary. Record the artifact ID, run ID and outer SHA-256
+digest when available. Never choose a different commit by timestamp.
+
+### 2. Obtain binary bytes
+
+Use the dedicated GitHub artifact download operation (not text fetch).
+The previously available connector schema is:
+
+```javascript
+const r = await tools.mcp__GitHub__download_workflow_artifact({
+  repo_full_name: "michaelmrose/gessoskill",
+  artifact_id: 123456789, // substitute the discovered ID
+  file_name: "gessoskill-context.zip"
+});
+text({file_id: r.result.file_uri.file_id, file_name: r.result.file_name});
+```
+
+Check the actual tool-provided mount path in the current execution environment.
+If not mounted, use supported file materialization if available. Do not claim
+to have read the archive without access to its bytes, or disclose a signed
+temporary download URL.
+
+### 3. Verify and read
+
+The outer ZIP contains revision.txt, SHA256SUMS, and context/ followed by
+the original Markdown paths. It deliberately excludes cljtools, Git history,
+and non-context files. The publisher selects regular committed .md files
+at the root or under architecture/, dependencies/, docs/, testing/, and
+workflow/, rejects empty or non-text content, and requires the established
+root corpus. Private exports must never be committed to this public repo.
+
+Verify the outer digest from GitHub if available, ZIP integrity, unique safe
+member names, exact revision metadata (repository=michaelmrose/gessoskill,
+ref=refs/heads/main, commit=H), and every file against SHA256SUMS. Require
+the manifest to cover all context files exactly. Allow directory entries
+only within context/, reject links and traversal, and extract only validated
+regular UTF-8 Markdown into a fresh directory. The following example reads and
+verifies the actual bytes before writing anything:
+
+```python
+from pathlib import Path, PurePosixPath
+import hashlib, re, stat, tempfile, zipfile
+
+archive = Path("/mnt/data/gessoskill-context.zip")  # actual mounted path
+head = "<resolved H>"
+digest = None  # or the observed "sha256:..." from GitHub
+if digest is not None:
+    assert "sha256:" + hashlib.sha256(archive.read_bytes()).hexdigest() == digest
+
+with zipfile.ZipFile(archive) as z:
+    assert z.testzip() is None
+    infos = z.infolist()
+    names = [i.filename for i in infos]
+    assert len(names) == len(set(names)), "duplicate ZIP member"
+    files = {}
+    for i in infos:
+        p = PurePosixPath(i.filename)
+        assert not p.is_absolute() and all(
+            re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", part)
+            for part in p.parts
+        ) and str(p) == i.filename.rstrip("/")
+        kind = stat.S_IFMT(i.external_attr >> 16)
+        if i.is_dir():
+            assert p.parts[0] == "context" and kind in (0, stat.S_IFDIR)
+            continue
+        assert kind in (0, stat.S_IFREG)
+        files[i.filename] = z.read(i)
+    meta = dict(line.split("=", 1) for line in
+                files.pop("revision.txt").decode("utf-8").splitlines())
+    assert meta == {"repository": "michaelmrose/gessoskill",
+                    "ref": "refs/heads/main", "commit": head}
+    expected = {}
+    for line in files.pop("SHA256SUMS").decode("ascii").splitlines():
+        sha, name = line.split("  ", 1)
+        assert re.fullmatch(r"[0-9a-f]{64}", sha) and name not in expected
+        expected[name] = sha
+    assert set(files) == set(expected)
+    for name, data in files.items():
+        p = PurePosixPath(name)
+        assert len(p.parts) >= 2 and p.parts[0] == "context" and p.suffix == ".md"
+        assert len(p.parts) == 2 or p.parts[1] in {
+            "architecture", "dependencies", "docs", "testing", "workflow"}
+        assert hashlib.sha256(data).hexdigest() == expected[name]
+        decoded = data.decode("utf-8")
+        assert decoded.strip() and all(
+            ord(c) >= 32 and ord(c) != 127 or c in "\t\r\n" for c in decoded)
+    required = {"README.md", "modernization.md", "gesso-source-retrieval.md",
+                "revision-workflow.md", "workflow.md", "git-commit.md",
+                "gesso.md", "live.md", "htmx.md", "biff-context.md", "ansatz-context.md"}
+    assert {"context/" + n for n in required} <= files.keys()
+
+root = Path(tempfile.mkdtemp(prefix="gessoskill-", dir="/mnt/data"))
+for name, data in files.items():
+    path = root / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+print("Verified context", head, root / "context", len(files), "documents")
+```
+
+Run with assertions enabled, or replace them with explicit exceptions.
+Report the exact SHA, path and document count. Recheck HEAD if the task requires
+the newest revision.
+
+### 4. Expiration and failure
+
+Artifacts are retained for seven days and regenerated on each main push.
+If no matching successful artifact is available, report why. The maintainer
+can refresh the snapshot using the Actions UI or
+`gh workflow run gessoskill-context.yml --repo michaelmrose/gessoskill --ref main`.
+Wait for a successful run before retrying retrieval. Alternatively, use the
+GitHub connector to list the tree at the pinned H, fetch each selected Markdown
+file at that exact commit and check against the tree's blob identities; clearly
+label this as direct text retrieval rather than verified artifact acquisition.
+Do not use an older artifact or a mixed set of moving-branch files.
+
+## Reading order during modernization
+
+Read modernization.md to determine the current status and scope. Use SKILL.md
+for the operating contract once introduced (M03); until then read the relevant
+existing context documents with their historical limitations in mind.
+[gesso-source-retrieval.md](gesso-source-retrieval.md) defines how to acquire
+the current implementation on Gesso's application-assurance branch. Read the
+actual implementation and relevant canonical design before making changes.
