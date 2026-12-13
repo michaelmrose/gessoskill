@@ -2,7 +2,8 @@
 
 ## Status and purpose
 
-Status: M01–M06 complete; M07 is next. Text-context publication is verified.
+Status: M01–M07 complete; M08 is next. Text-context publication is verified.
+Ansatz/Lean, Typed Clojure and Recife context now distinguish their subjects.
 Biff and XTDB context now describe the current pins and source-pinned adapter.
 SKILL.md defines the operating contract; workflow.md defines the development
 loop; revision-workflow.md and git-commit.md define numbered delivery. The
@@ -241,10 +242,16 @@ commits without separate instruction.
   explicit value flow, guarded transaction footprints, basis/outcome and
   open provider premises. No XTDB upstream byte/semantic audit, resolved
   JAR verification or tests claimed. Updated SKILL.md reading order.
-- [ ] M07 — Update Ansatz context and add Typed Clojure/Recife coverage as
-  needed. Describe actual integration and role separation, pinned versions,
-  proof subjects, assumptions, kernel vs elaboration and independent Lean
-  qualification. Remove stale prospective revision ranges.
+- [x] M07 — Rewrote ansatz-context.md and added typed-clojure-context.md and
+  recife-context.md; reconciled SKILL.md. Inspected current pins, proof kernel,
+  central Ansatz pilot, official Lean S0/S1 drivers and formal source, selected
+  source-backed typed checkers, four bounded Recife tests and three CI workflows
+  at Gesso 2a24e3a55b72664dc7b6d289edb4f5706bf05b94; consulted R5.1 09.05,
+  09.07 and 10.10–10.12 at fe08c4f1fa5c64ef9f666fad12f7b47d7e4fc893.
+  Removed stale revision roadmap; distinguished kernel checking, nominal typing,
+  exact-subject Lean theorems, finite exploration and physical transfer. Kept
+  historical upstream Ansatz navigation with explicit version caveats. No
+  fresh proof/test execution or upstream artifact audit claimed.
 - [ ] M08 — Write Choreo architectural context. Explain declared operations,
   admission, execution/deployment, authoritative outcomes, coordination,
   optimistic/provisional state and recovery. Inspect the current canonical
