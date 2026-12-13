@@ -10,7 +10,7 @@ Read [SKILL.md](SKILL.md) first. This document describes the intended R5.1
 contract and the presently implemented portable Choreo layer separately.
 Consult [biff-context.md](biff-context.md) and [xtdb-context.md](xtdb-context.md)
 for authoritative model execution, [live.md](live.md) for Live/browser
-integration (subject to M10 modernization), and the proof/typing dependency
+integration, and the proof/typing dependency
 notes for the distinct verification mechanisms. The dedicated whole-
 application assurance context follows in M09.
 

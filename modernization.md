@@ -2,7 +2,8 @@
 
 ## Status and purpose
 
-Status: M01–M09 complete; M10 is next. Text-context publication is verified.
+Status: M01–M10 complete; M11 is next. Text-context publication is verified.
+Live guidance now distinguishes ordinary delivery, managed acquisition and durable publication.
 Application assurance, correspondence and release boundaries are documented.
 Choreo architecture and portable implementation navigation are documented.
 Ansatz/Lean, Typed Clojure and Recife context now distinguish their subjects.
@@ -275,9 +276,16 @@ commits without separate instruction.
   fail-closed limits. Distinguished diagnostic reports from issuers and
   declared closure from physical and product completeness. No full issuer
   audit, test run, qualification, new theorem or implementation change claimed.
-- [ ] M10 — Modernize live.md against current SSE, fragment, continuity,
-  optimism and physical execution machinery. Retain actual recurring bugs;
-  do not portray multi-node plans as delivered features.
+- [x] M10 — Rewrote live.md against Gesso 2a24e3a55b72664dc7b6d289edb4f5706bf05b94
+  and selected R5.1 04.13, 04.15, 05.04, 06.05–06.07 at
+  fe08c4f1fa5c64ef9f666fad12f7b47d7e4fc893. Inspected runtime namespace
+  contracts, transaction facade, indexed source/coalescing, outbox lease and
+  delivery stages, acquisition restrictions, adapter/shell, HTMX optimism
+  bridge, continuity and recovery checkpoint. Preserved historical DOM and
+  integration troubleshooting while separating managed vs unmanaged paths,
+  authoritative progression, adoption and debt. Multi-node remains design
+  history, not an implementation claim. Updated Choreo cross-reference.
+  No full body audit, tests or physical qualification claimed.
 - [ ] M11 — Review gesso.md and htmx.md against actual APIs and runtime versions.
   Preserve useful component authoring, Hiccup, security, rendering, theme,
   swap and client interaction rules; remove invented or obsolete affordances.
