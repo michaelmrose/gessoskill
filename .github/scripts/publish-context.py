@@ -10,7 +10,7 @@ REPO = "michaelmrose/gessoskill"
 REF = "refs/heads/main"
 CONTEXT_DIRS = {"architecture", "dependencies", "docs", "testing", "workflow"}
 REQUIRED = {
-    "README.md", "modernization.md", "gesso-source-retrieval.md",
+    "README.md", "SKILL.md", "modernization.md", "gesso-source-retrieval.md",
     "revision-workflow.md", "workflow.md", "git-commit.md",
     "gesso.md", "live.md", "htmx.md", "biff-context.md", "ansatz-context.md",
 }
@@ -58,7 +58,6 @@ def main():
     missing = REQUIRED - records.keys()
     if missing:
         raise ValueError(f"missing required context: {sorted(missing)}")
-    # SKILL.md is introduced in M03; once present it is included automatically.
     checksums = []
     for name, data in sorted(records.items()):
         relative = "context/" + name

@@ -11,7 +11,8 @@ The maintainer can simply say:
 
 > Read the root README of michaelmrose/gessoskill on main and follow its
 > exact-HEAD context artifact retrieval procedure. Read the recovered
-> instructions and retrieve Gesso using gesso-source-retrieval.md.
+> SKILL.md operating contract and retrieve Gesso using
+> gesso-source-retrieval.md. Consult the relevant accepted R5.1 design sections.
 
 Read this README directly through the GitHub connector; an archive is not
 required to discover the retrieval process.
@@ -117,7 +118,7 @@ with zipfile.ZipFile(archive) as z:
         decoded = data.decode("utf-8")
         assert decoded.strip() and all(
             ord(c) >= 32 and ord(c) != 127 or c in "\t\r\n" for c in decoded)
-    required = {"README.md", "modernization.md", "gesso-source-retrieval.md",
+    required = {"README.md", "SKILL.md", "modernization.md", "gesso-source-retrieval.md",
                 "revision-workflow.md", "workflow.md", "git-commit.md",
                 "gesso.md", "live.md", "htmx.md", "biff-context.md", "ansatz-context.md"}
     assert {"context/" + n for n in required} <= files.keys()
@@ -146,11 +147,12 @@ file at that exact commit and check against the tree's blob identities; clearly
 label this as direct text retrieval rather than verified artifact acquisition.
 Do not use an older artifact or a mixed set of moving-branch files.
 
-## Reading order during modernization
+## Reading order and source authority
 
-Read modernization.md to determine the current status and scope. Use SKILL.md
-for the operating contract once introduced (M03); until then read the relevant
-existing context documents with their historical limitations in mind.
-[gesso-source-retrieval.md](gesso-source-retrieval.md) defines how to acquire
-the current implementation on Gesso's application-assurance branch. Read the
-actual implementation and relevant canonical design before making changes.
+Read [SKILL.md](SKILL.md) next: it defines the operating contract, task-specific
+reading order, branch selection and assurance distinctions. For Gessoskill
+modernization, [modernization.md](modernization.md) records the resumable work
+ledger. For implementation work, [gesso-source-retrieval.md](gesso-source-retrieval.md)
+defines how to acquire the current Gesso application-assurance source. Consult
+the relevant accepted design on [Gessoplan r5.1](https://github.com/michaelmrose/gessoplan/tree/r5.1).
+The plan is the intended architecture, not a claim of implementation completion.

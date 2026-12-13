@@ -2,9 +2,9 @@
 
 ## Status and purpose
 
-Status: M01 and M02 complete; M03 is next. The text-context artifact has
-been published, downloaded, verified and safely extracted using the GitHub
-connector. The recovered revision-delivery guide awaits M05 review.
+Status: M01–M03 complete; M04 is next. The text-context publication mechanism
+is verified. SKILL.md now defines the operating contract and required reading
+order. The recovered revision-delivery guide awaits M05 review.
 This document is the durable handover for the modernization effort. If a
 conversation is interrupted, read this file from the current Gessoskill HEAD,
 inspect the intervening commits and resume the first unfinished work item.
@@ -16,8 +16,10 @@ Repositories:
 - Gessoskill: https://github.com/michaelmrose/gessoskill, branch `main`.
 - Gesso: https://github.com/michaelmrose/gesso, active development branch
   `application-assurance`. The former `typed-clojure` branch is historical.
-- Gessoplan: https://github.com/michaelmrose/gessoplan; consult the maintained
-  canonical design and establish its intended branch before relying on it.
+- Gessoplan: https://github.com/michaelmrose/gessoplan, branch `r5.1` (accepted
+  design, per its README and independent final editorial acceptance); resolve
+  current HEAD and inspect relevant normative sections. R4 on main is historical
+  preservation provenance. No Gessoplan artifact workflow is assumed.
 
 Gessoskill is the operational and architectural onboarding context for AI-assisted
 Gesso development. It should let a fresh conversation acquire its instructions,
@@ -195,9 +197,15 @@ commits without separate instruction.
   binary Markdown and symlinks. These IDs are historical evidence, not
   retrieval defaults. Recording completion creates a new HEAD; subsequent
   retrieval must resolve that new HEAD and its own artifact.
-- [ ] M03 — Add SKILL.md and establish required/conditional reading order,
-  scope, authority, branch selection and source acquisition. Reconcile root
-  README and gesso-source-retrieval.md; avoid circular bootstrap.
+- [x] M03 — Added SKILL.md as the operating contract; reconciled README and
+  gesso-source-retrieval.md and required SKILL.md in publisher and verifier.
+  The contract records its design and implementation basis: attached combined
+  Org plan (still labeled r5-draft), accepted Gessoplan r5.1 README and final
+  editorial acceptance at fe08c4f1fa5c64ef9f666fad12f7b47d7e4fc893, and
+  Gesso application-assurance at 2a24e3a55b72664dc7b6d289edb4f5706bf05b94.
+  Preserved scope distinctions and warned against obsolete workflow claims
+  until M04/M05. No full design audit, dependency qualification or Gesso
+  implementation changes are claimed. See SKILL.md section 7 for provenance.
 - [ ] M04 — Rewrite workflow.md for verified HEAD, exact source inspection,
   bounded revisions, testing, delivery, installation confirmation and recovery
   across conversations. Remove the obsolete clipboard-centric contract.
