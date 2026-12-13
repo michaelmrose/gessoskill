@@ -2,10 +2,11 @@
 
 ## Status and purpose
 
-Status: M01–M04 complete; M05 is next. The text-context publication mechanism
-is verified. SKILL.md defines the operating contract; workflow.md defines the
-repository-based development loop. The recovered revision-delivery guide
-awaits M05 review.
+Status: M01–M05 complete; M06 is next. Text-context publication is verified.
+SKILL.md defines the operating contract; workflow.md defines the development
+loop; revision-workflow.md and git-commit.md define numbered delivery. The
+current installed ins binary has not been inspected; the November 5 source
+was reviewed and tested in disposable repositories.
 This document is the durable handover for the modernization effort. If a
 conversation is interrupted, read this file from the current Gessoskill HEAD,
 inspect the intervening commits and resume the first unfinished work item.
@@ -216,12 +217,18 @@ commits without separate instruction.
   without claiming test execution. Updated SKILL.md to remove its obsolete
   workflow warning. M05 installer verification and M12 detailed testing
   guidance remain open. No Gesso source or cljtools modifications.
-- [ ] M05 — Modernize revision-workflow.md and git-commit.md. Verify the
-  current ins contract against actual tooling/maintainer instructions:
-  one normal revision per complete delivered file, flat regular members,
-  filename/path encoding, commit messages, numbering and collision handling.
-  Do not hardcode the next Gesso revision or assume generated means installed.
-  Distinguish Gesso tar delivery from authorized direct Gessoskill commits.
+- [x] M05 — Modernized revision-workflow.md and converted git-commit.md to
+  genuine Markdown. Located the maintainer-supplied 2026-11-05 Python ins
+  source (SHA-256 5d8c9eb14c583b0b99e5fcc56efaa920a223f418c10d4104e8b00b4bbefb9c1a),
+  reviewed it and executed it in disposable Git repositories. Observed
+  correct namespace routing, nested non-namespace routing, extensionless
+  executable, suffix addition/retention, single-file commit, whole-tar
+  archival, invalid-route/suffix/member/identical-byte refusals, cancellation,
+  archive collision and commit rollback. Corrected v900 archival claims;
+  documented route allowlists, explicit global-numbering responsibility and
+  package validation. Reconciled SKILL.md and workflow.md. The live installed
+  executable and untested edge cases remain unverified; no Gesso source,
+  installer or binary tooling changed.
 - [ ] M06 — Update Biff and XTDB dependency context. Inspect current deps.edn,
   vendor/biff-xtdb and relevant exact-version upstream boundaries. Cover
   graph, effects, transaction authority and correspondence without unsupported

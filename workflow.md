@@ -4,7 +4,7 @@ This is the operational development loop for Gesso and related application
 work. [SKILL.md](SKILL.md) defines the architectural and authority contract.
 [gesso-source-retrieval.md](gesso-source-retrieval.md) owns source acquisition;
 [revision-workflow.md](revision-workflow.md) owns revision packaging and
-installation (its historical installer details await M05 verification).
+installation (checked against the November 5 installer source; confirm newer tooling).
 [git-commit.md](git-commit.md) describes commit-message conventions.
 This document governs the work between acquisition and confirmed delivery.
 
@@ -200,10 +200,10 @@ documentation is planned under M12.
 
 The normal Gesso delivery uses the complete replacement file and a
 revision-numbered, uncompressed tar for the maintainer's installer.
-The recovered delivery guide describes the two flat regular members
-(source and commit-message file). Verify the current installer contract
-before relying on historical routing, flags or backup behavior. M05 owns
-the precise modern delivery specification.
+The modern delivery guide specifies the two flat regular members (source
+and commit-message file), exact revision suffix, routes and whole-tar
+archival based on the inspected November 5 installer. Verify the actual
+current installer if its behavior differs or a route is not covered.
 
 Before delivery:
 
@@ -308,6 +308,7 @@ and recent commit history were inspected at application-assurance
 2a24e3a55b72664dc7b6d289edb4f5706bf05b94 (after v3776). The accepted design
 baseline is Gessoplan r5.1 fe08c4f1fa5c64ef9f666fad12f7b47d7e4fc893.
 These are historical provenance, not retrieval defaults. This revision
-does not verify the installed ins implementation, execute Gesso test gates,
-or establish new architectural/proof requirements. M05 and M12 own those
-more detailed operational topics.
+did not verify the installed ins implementation, execute Gesso test gates,
+or establish new architectural/proof requirements. M05 subsequently checked
+the supplied November 5 installer; see revision-workflow.md. M12 owns detailed
+testing and qualification guidance.

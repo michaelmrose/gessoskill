@@ -95,9 +95,10 @@ to having read its entire contents.
 
 The modernized [workflow.md](workflow.md) defines the repository-based
 operational loop, revision-state tracking, testing, delivery and handover.
-The v900 revision-workflow.md is recovered historical text pending M05
-installer verification; its fixed historical
-examples and bootstrap instructions are not current tasks. Dependency context
+[revision-workflow.md](revision-workflow.md) and [git-commit.md](git-commit.md)
+now specify numbered delivery, based on the inspected November 5 installer;
+confirm the actual current installed executable where its behavior matters.
+Historical revision numbers and bootstrap steps are not current tasks. Dependency context
 can contain old pins and roadmaps; use current deps.edn and actual adapters.
 Missing dedicated Choreo, application-assurance, typed and test context will
 be added by the modernization ledger. Do not invent them or assume they exist.
