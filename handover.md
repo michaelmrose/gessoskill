@@ -2,7 +2,7 @@
 
 This is the continuity contract for AI-assisted Gesso development across
 conversations. It complements [SKILL.md](SKILL.md), [workflow.md](workflow.md)
-and [revision-workflow.md](revision-workflow.md). It is independent of any
+and [gesso-git-workflow.md](gesso-git-workflow.md). It is independent of any
 particular browser extension, exporter, desktop automation or private
 transfer service. It specifies what a successor must establish before
 resuming, not how to automate conversation rotation.
@@ -76,6 +76,24 @@ A number shared across multiple participating projects is not a local
 per-repository counter.
 
 ## 3. Receiving and interpreting a predecessor export
+
+For a development continuation, resolve the private
+`michaelmrose/gessohistory` main HEAD. At that commit read README.md,
+`topics/INDEX.md` and `topics/<repository>/<branch>.md` (for Gesso,
+`topics/gesso/application-assurance.md`). Use the archive's documented
+procedure if acquiring it in bulk. Follow the index links to the original
+conversation at its pinned revision. Read the newest relevant exchange,
+including user corrections and the unfinished work, across the indicated
+message or line range. Expand as needed to understand the decisions.
+Keep these private references out of public commits.
+
+Check coverage notes and compare the range with recent implementation
+commits. If a branch was integrated or renamed, follow the predecessor
+pointer (for example, Gesso's historical typed-clojure branch) and
+verify continuity against Git. Check newer supplied handovers and relevant
+unindexed exports if the index lags. Report the actual gap and what it
+affects. Do not assume the newest indexed row is the immediate predecessor
+or demand a new upload when the original exchange is already accessible.
 
 The maintainer may supply a JSON conversation export directly or via an
 authorized private file/artifact mechanism. Inspect the actual bytes and
@@ -152,7 +170,7 @@ than guess the next revision number.
 
 ## 5. Acknowledge recovery before continuing
 
-The receiving conversation should provide an explicit, concise recovery
+The receiving conversation must provide an explicit, concise recovery
 acknowledgement. The following is a reporting template, not a new
 required machine-readable schema or a claim that any particular
 orchestrator parses it:
@@ -170,7 +188,9 @@ Latest observed remote numbered revision (or unknown):
 Pending deliveries and exact recoverability:
 Relevant test/proof observations and residual limitations:
 Conflicts / missing inputs:
-Next authorized bounded action:
+Existing enforcement and remaining gap:
+Positive case and nearby counterexample:
+Next authorized bounded action and publication target:
 ```
 
 For a normal continuation, recovery means that the required task-specific
@@ -240,9 +260,9 @@ separate requested work and the appropriate access.
 The maintainer can use this in a prepared successor:
 
 > Read the root README of michaelmrose/gessoskill on main and follow
-> the exact-HEAD context retrieval procedure. Read SKILL.md and
-> handover.md. Recover the predecessor export and pending artifacts
-> supplied through the designated private channel. Separately retrieve
+> the exact-HEAD context retrieval procedure. Read SKILL.md,
+> gesso-git-workflow.md and handover.md. Recover the relevant original
+> exchange from Gessohistory and reconcile pending work. Separately retrieve
 > current Gesso application-assurance HEAD and consult relevant accepted
 > Gessoplan r5.1 sections. Reconcile installed, pushed and pending
 > revisions; identify missing evidence and report the recovered

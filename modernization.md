@@ -14,9 +14,9 @@ Choreo architecture and portable implementation navigation are documented.
 Ansatz/Lean, Typed Clojure and Recife context now distinguish their subjects.
 Biff and XTDB context now describe the current pins and source-pinned adapter.
 SKILL.md defines the operating contract; workflow.md defines the development
-loop; revision-workflow.md and git-commit.md define numbered delivery. The
-current installed ins binary has not been inspected; the November 5 source
-was reviewed and tested in disposable repositories.
+loop. [gesso-git-workflow.md](gesso-git-workflow.md) now governs atomic
+GitHub publication. Historical installer findings below apply to legacy
+packages only.
 This document is the durable handover for the modernization effort. If a
 conversation is interrupted, read this file from the current Gessoskill HEAD,
 inspect the intervening commits and resume the first unfinished work item.
@@ -405,3 +405,13 @@ The maintainer then requested equivalent Ygg/Shard publication. Ygg main
 README instructions. The shared archive guide and testing context now describe
 Ygg acquisition; repository-archives.md is required by the context publisher
 and README verifier. No tool implementation or installed environment changed.
+
+## Post-modernization extension — recover context before development
+
+The maintainer's Git workflow supersedes the single-file delivery portions
+of M04/M05. The startup check now requires a source-grounded explanation of
+the next obligation and existing enforcement, with scoped private history
+recovery and explicit handling of gaps. The publisher and README verifier
+both require the Git guide in the 21-document baseline. These checks establish
+document availability. A reviewer must still assess the startup explanation
+against the actual sources. No Gesso implementation revision is assigned here.

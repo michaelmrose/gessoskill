@@ -2,9 +2,8 @@
 
 A diff shows what changed; a useful commit message explains why the change
 exists and what it establishes. Preserve readable history across Gesso,
-HumanHelp and related projects. [revision-workflow.md](revision-workflow.md)
-owns package construction and installer behavior; [workflow.md](workflow.md)
-owns development and delivery state.
+HumanHelp and related projects. [gesso-git-workflow.md](gesso-git-workflow.md)
+governs Gesso publication and [workflow.md](workflow.md) the development loop.
 
 ## 1. General conventions
 
@@ -22,7 +21,7 @@ A commit should be bounded and coherent. Do not hide unrelated changes
 behind a generic subject or replace a meaningful message with an installer
 boilerplate. Include applicable issue references only when known.
 
-## 2. Numbered full-file revisions
+## 2. Numbered Git revisions
 
 Use the exact allocated revision as the final parenthesized suffix of
 the subject: `(v<N>)`. Do not copy an example number into a real delivery.
@@ -43,16 +42,9 @@ The actual body must describe the actual change. Do not claim that tests
 were added or ran unless they did. If tests are in another revision,
 describe the dependency rather than implying they are part of this commit.
 
-The inspected November 5 Python installer appends the correct revision
-suffix to a subject that lacks a recognized terminal suffix; it rejects
-a recognized terminal suffix with a different revision. It preserves an
-already matching suffix. Supply the correct suffix yourself so the
-packaged and committed messages agree, and validate it before delivering.
-
-One numbered delivery represents one complete destination file.
-A corresponding message must not claim a whole multi-file project has
-been completed if this file establishes only one part. Do not imply
-installation or push merely from generation of a commit-message file.
+One revision can change multiple files. Include related tests and ledger
+changes with the implementation. State the checks that ran, their results
+and important limitations. A prepared message does not establish a push.
 
 ## 3. Evidence-aware messages
 
@@ -81,8 +73,3 @@ future direct Gesso implementation writes.
 
 Do not invent a revision suffix for an unnumbered change, amend prior
 history to retrofit numbering, or force-push to bypass a conflict.
-
-The original Org-formatted commit advice has been preserved in substance.
-The numbered-delivery details are based on the same inspected installer
-described in revision-workflow.md. Current maintainer instructions and
-verified tooling govern if they differ.

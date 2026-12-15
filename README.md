@@ -7,15 +7,23 @@ or a private conversation history store. Modernization is tracked in
 
 ## Bootstrap from a fresh conversation
 
-The maintainer can simply say:
+> Read michaelmrose/gessoskill main README.md. Acquire and verify the
+> current context and all three source archives. Follow SKILL.md and
+> gesso-git-workflow.md. Recover the latest relevant original conversation
+> and demonstrate the starting position before editing.
 
-> Read the root README of michaelmrose/gessoskill on main and follow its
-> exact-HEAD context artifact retrieval procedure. Read the recovered
-> SKILL.md operating contract and retrieve Gesso using
-> gesso-source-retrieval.md. Consult the relevant accepted R5.1 design sections.
+Read this README directly through GitHub. For Gesso development use the
+lightweight context below, [Gesso application-assurance](gesso-source-retrieval.md)
+and [Gessoplan r5.1 and Ygg main including Shard](repository-archives.md).
+Report all four full SHAs and verified extraction paths. If a required
+artifact fails, report the failure and stop dependent development. Individual
+files and older snapshots cannot satisfy an exact-artifact request.
 
-Read this README directly through the GitHub connector; an archive is not
-required to discover the retrieval process.
+**Before editing**, complete the [startup check](SKILL.md#3-required-reading-and-task-specific-reading).
+A list of downloads or hashes alone is insufficient. In active Gesso development
+`next` includes testing, one atomic GitHub commit and remote verification
+under [gesso-git-workflow.md](gesso-git-workflow.md). The installer guide
+applies only when explicitly requested.
 
 ### 1. Resolve and locate
 
@@ -126,10 +134,10 @@ with zipfile.ZipFile(archive) as z:
                 "gesso.md", "live.md", "htmx.md", "biff-context.md", "ansatz-context.md",
                 "xtdb-context.md", "choreo-context.md", "application-assurance-context.md",
                 "typed-clojure-context.md", "recife-context.md", "testing-context.md", "handover.md",
-                "repository-archives.md"}
+                "repository-archives.md", "gesso-git-workflow.md"}
     assert {"context/" + n for n in required} <= files.keys()
 
-root = Path(tempfile.mkdtemp(prefix="gessoskill-", dir="/mnt/data"))
+root = Path(tempfile.mkdtemp(prefix="gessoskill-", dir=archive.parent))
 for name, data in files.items():
     path = root / name
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -138,7 +146,7 @@ print("Verified context", head, root / "context", len(files), "documents")
 ```
 
 Run with assertions enabled, or replace them with explicit exceptions.
-Report the exact SHA, path and document count. Require the full 20-document
+Report the exact SHA, path and document count. Require the full 21-document
 baseline above; future intentional additions must be reconciled with the publisher.
 For an independent audit, compare every extracted document's Git blob identity
 (SHA-1 of the bytes prefixed by the Git blob header) to the pinned tree. Recheck
@@ -150,10 +158,8 @@ Artifacts are retained for seven days and regenerated on each main push.
 If no matching successful artifact is available, report why. The maintainer
 can refresh the snapshot using the Actions UI or
 `gh workflow run gessoskill-context.yml --repo michaelmrose/gessoskill --ref main`.
-Wait for a successful run before retrying retrieval. Alternatively, use the
-GitHub connector to list the tree at the pinned H, fetch each selected Markdown
-file at that exact commit and check against the tree's blob identities; clearly
-label this as direct text retrieval rather than verified artifact acquisition.
+Wait for a successful run before retrying retrieval. For a separate text-only review where permitted,
+label any direct retrieval as such. It does not satisfy artifact acquisition.
 Do not use an older artifact or a mixed set of moving-branch files.
 
 ## Complete repository archives
@@ -174,6 +180,6 @@ the relevant accepted design on [Gessoplan r5.1](https://github.com/michaelmrose
 The plan is the intended architecture, not a claim of implementation completion.
 
 For continuation from a previous conversation, follow [handover.md](handover.md)
-to reconcile its private predecessor history, pending deliveries and actual
+to reconcile the latest relevant Gessohistory exchange, pending deliveries and actual
 current repository state. The public context and source artifacts do not
 contain the predecessor export.

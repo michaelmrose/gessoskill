@@ -20,6 +20,8 @@ Resolve the appropriate remote branch and exact commit before relying on source:
 | [Gessoskill](https://github.com/michaelmrose/gessoskill) | main | Onboarding and work conventions |
 | [Gesso](https://github.com/michaelmrose/gesso) | application-assurance | Active implementation |
 | [Gessoplan](https://github.com/michaelmrose/gessoplan/tree/r5.1) | r5.1 | Accepted intended design |
+| Ygg | main | Ygg and Shard tooling |
+| Gessohistory | main | Private index and original conversations |
 | Gesso | dev, main | Successive integration and stabilization boundaries |
 | Gesso | typed-clojure | Historical development branch; not the active target |
 
@@ -69,16 +71,44 @@ realization; a running application does not automatically prove correctness.
 
 ## 3. Required reading and task-specific reading
 
-Bootstrap in this order:
+### Startup check before Gesso development
 
-1. README.md, then this SKILL.md.
-2. For Gessoskill work, modernization.md and the current commit history;
-   resume the first unfinished work item unless the maintainer redirects it.
-3. For Gesso work, gesso-source-retrieval.md and verified Gesso source.
-4. workflow.md, revision-workflow.md and git-commit.md for development and
-   delivery; apply the current source and installer caveats below.
-5. The relevant normative plan sections and concrete implementation/test
-   paths before making semantic or architectural decisions.
+On startup or after losing context, recover the following before editing.
+On a continuing turn, verify what changed and refresh affected sources.
+Do not repeat an unchanged briefing for every `next`.
+
+1. Read README.md, this contract, [the Git workflow](gesso-git-workflow.md),
+   [workflow.md](workflow.md), [git-commit.md](git-commit.md) and the
+   [handover procedure](handover.md). Read the applicable guidance below.
+   For Gessoskill maintenance read modernization.md and recent commits.
+2. Follow the README acquisition procedure for all four archives. Verify
+   revisions and checksums and report full SHAs and extraction paths.
+   Compare the actual working files and recent Git history with those pins.
+3. For continuation, use the private branch index described in handover.md.
+   Read the original relevant exchange, including the latest maintainer
+   decisions, outstanding work and last results. Reconcile any gaps, branch
+   transitions, local work and pending revision numbers with Git.
+4. Read the current roadmap item, the latest entries in Gesso's
+   `doc/claim-proof-obligation-ledger.org` and the entry defining the
+   affected obligation. Read the relevant accepted R5.1 sections, actual
+   owning code, callers and adjacent tests. Follow the public path through
+   validation to the effect or decision, including existing upstream checks.
+5. **Show the maintainer what you learned before editing.** Give a short
+   synthesis with checkable references to the prior exchange, last verified
+   commit and pending work, plan and ledger sections, and actual functions.
+   Explain the current objective, what existing enforcement guarantees,
+   what remains unverified, why the proposed change is needed and which
+   positive case and counterexample would distinguish success from failure.
+
+For example, if a helper accepts a fabricated assessment, trace whether
+public admission reconstructs it from the original basket first. Show a
+reachable failure or cite a separate obligation for an independent check
+before adding another validator. State which boundary the test exercises.
+
+Report missing or contradictory evidence explicitly. Resolve it from the
+available sources before proceeding with work that depends on it. Once
+reconciled, continue authorized work without a new approval round.
+Do not publish private conversation contents in public repositories.
 
 Read only the additional documents relevant to the work, expanding their
 references when necessary. Do not pretend that loading an archive is equivalent
@@ -95,11 +125,9 @@ to having read its entire contents.
 | Testing, qualification and release | testing-context.md, current bb.edn and workflows | VIII–XII |
 | Continuation from a predecessor | handover.md and the relevant project ledger | Task-specific |
 
-The modernized [workflow.md](workflow.md) defines the repository-based
-operational loop, revision-state tracking, testing, delivery and handover.
-[revision-workflow.md](revision-workflow.md) and [git-commit.md](git-commit.md)
-now specify numbered delivery, based on the inspected November 5 installer;
-confirm the actual current installed executable where its behavior matters.
+[gesso-git-workflow.md](gesso-git-workflow.md) governs Gesso publication.
+[revision-workflow.md](revision-workflow.md) is only for explicitly requested
+legacy installer work. Current maintainer directions take precedence.
 Historical revision numbers and bootstrap steps are not current tasks. All
 context pins and source identities are review provenance; use current deps.edn
 and actual adapters rather than assuming any document is current forever.
@@ -198,11 +226,9 @@ and not authority to use a function without inspecting its definition.
 - Identify the real owner of the change, the proposition/behavior being
   strengthened, the affected dependencies and the acceptance/falsification
   cases. Avoid unrelated refactors and gratuitous churn.
-- Make a bounded coherent change. Maintain the user's normal Gesso full-file
-  delivery convention and revision numbering unless explicitly directed
-  otherwise. Confirm the current installer contract; never infer the next
-  revision from an old example or assume a delivered archive was installed.
-  Direct Gessoskill commits are separate, not numbered Gesso revisions.
+- Keep related code, tests, necessary documentation and meaningful assurance
+  ledger updates together in one numbered commit. Gessoskill maintenance
+  remains a separate unnumbered commit on its own main branch.
 - Use existing test gates and exact dependencies. Inspect bb.edn and the
   relevant CI definitions before choosing commands. Current observed gates
   include bb test:quick, bb test:jvm, bb test:formal, bb test:typed,
@@ -212,15 +238,12 @@ and not authority to use a function without inspecting its definition.
 - Review the actual diff and any generated artifacts. Preserve existing
   safety/assurance checks and record changed premises, correspondence and
   evidence applicability. Do not reduce test coverage to obtain a green result.
-- Follow the requested delivery mechanism, verify package structure where
-  applicable, and report revision, files, changes, checks and remaining
-  blockers. Never push implementation changes without the requested authority.
-  Before a remote write, recheck the expected target HEAD; do not overwrite
-  intervening work or force-push to resolve a conflict.
+- Publish and verify against the tested candidate using the Git workflow.
+  Report the commit link, evidence, limits and next unfinished obligation.
 
-When the maintainer says "next" during numbered development, continue the
-established next bounded revision or finish the pending one; do not jump
-ahead or silently repeat a revision. During this Gessoskill modernization,
+In active numbered Gesso development, `next` includes direct publication
+and verification of one coherent revision. Finish pending work first.
+During this Gessoskill modernization,
 "next" advances the next unfinished ledger item, if one exists. After the
 modernization is complete, do not invent M15 or advance Gesso revisions
 without a new authorized task. Preserve resumable state

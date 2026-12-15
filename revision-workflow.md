@@ -1,9 +1,10 @@
-# Numbered revision delivery and installation
+# Legacy installer reference — explicit requests only
 
-This guide specifies the normal complete-file delivery workflow for Gesso
-and participating projects. [SKILL.md](SKILL.md) establishes source and
-evidence authority; [workflow.md](workflow.md) governs the development loop;
-[git-commit.md](git-commit.md) governs commit messages.
+**Superseded for Gesso development.** Follow
+[gesso-git-workflow.md](gesso-git-workflow.md) for normal numbered work.
+Use this document only to recover old packages or when the maintainer
+explicitly requests installer delivery. All single-file restrictions below
+apply only to that format.
 
 The delivery contract below was checked against the maintainer-supplied
 Python installer source dated 2026-11-05 (see provenance). The actual
@@ -35,10 +36,8 @@ explicit numbering decisions. The inspected installer checks a package's
 number and commit suffix, but does **not** enforce global number uniqueness
 across repositories or conversations. That remains an operational obligation.
 
-Ordinary **next** requests one bounded revision, or continuation of a pending
-one. Batch delivery, direct GitHub writes, file removals and unusual atomic
-changes require the applicable explicit instructions. Gessoskill modernization
-uses direct commits on main and its own work ledger.
+A normal Gesso `next` uses the Git workflow, including publication.
+Do not infer a request for installer delivery from historical files.
 
 ## 2. Exact package contract
 

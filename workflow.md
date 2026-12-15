@@ -3,17 +3,10 @@
 This is the operational development loop for Gesso and related application
 work. [SKILL.md](SKILL.md) defines the architectural and authority contract.
 [gesso-source-retrieval.md](gesso-source-retrieval.md) owns source acquisition;
-[revision-workflow.md](revision-workflow.md) owns revision packaging and
-installation (checked against the November 5 installer source; confirm newer tooling).
-[git-commit.md](git-commit.md) describes commit-message conventions.
-This document governs the work between acquisition and confirmed delivery.
-
-The original workflow's useful principle survives: deliver complete replacement
-files rather than asking the maintainer to apply scattered edits. Its obsolete
-clipboard acquisition loop and assertion that the assistant is the source of
-truth do not survive. The actual repository and explicitly observed local
-changes establish implementation state. The assistant must reconcile its
-working assumptions with them.
+[gesso-git-workflow.md](gesso-git-workflow.md) governs atomic publication
+and remote verification. [git-commit.md](git-commit.md) describes messages.
+Complete the startup check in SKILL.md before editing. Use the legacy
+[installer guide](revision-workflow.md) only on explicit request.
 
 ## 1. Identify the task and starting state
 
@@ -46,8 +39,8 @@ Track these identities independently:
 | --- | --- |
 | Remote repository, branch and full SHA | Verified committed baseline |
 | Local or materialized source provenance | Actual files being examined or changed |
-| Latest confirmed installed numbered revision | Maintainer's installed development position |
-| Pending produced or delivered revisions | Work not yet confirmed installed |
+| Latest verified numbered commit | Published development position |
+| Pending produced or delivered revisions | Unpublished or unverified work, distinct from any local install |
 | Normative design commit or supplied document identity | Requirements being applied |
 | Relevant run, test or proof subject | Evidence that applies to an exact state |
 
@@ -81,12 +74,9 @@ keep it explicitly pending. Where the maintainer's local install report
 and remote HEAD differ, distinguish these two observations instead of
 declaring either false.
 
-The maintainer normally uses **next** to request one bounded numbered
-revision in the established sequence. If a revision is still being prepared,
-continue that revision rather than advancing prematurely. Follow explicit
-requests for batches, direct commits or other exceptional delivery, but do
-not infer such authority from ordinary next. During Gessoskill modernization,
-next means the next unfinished modernization work item, not a Gesso revision.
+In active Gesso development, `next` or `nextnext` requests one coherent
+revision through verified publication. Resume an unfinished revision first.
+This does not authorize a batch or work in a different repository.
 
 ## 3. Select a bounded change
 
@@ -106,14 +96,9 @@ policy representations or unnecessary new abstractions. Confirm an API
 exists and inspect its semantics before relying on it. Preserve unrelated
 maintainer changes.
 
-The normal numbered delivery unit is one complete destination file.
-A change requiring several files must be planned as an ordered sequence of
-such revisions unless the maintainer authorizes another atomic mechanism.
-Identify dependencies and safe installation order; do not claim an
-intermediate revision is independently runnable if it requires the next
-revision. Prefer meaningful, buildable intermediate states; where that
-cannot be achieved without compromising the design, disclose the dependency
-and arrange explicit coordinated delivery rather than weakening contracts.
+Include the implementation, associated tests, necessary documentation and
+any required obligation ledger entry in the same revision. Keep unrelated
+changes separate. A reviewable unit may span several files.
 
 Review the actual change before delivery. Check namespace/path identity,
 callers, arities, return shapes, error paths, relevant concurrency and
@@ -196,58 +181,22 @@ residual unproved obligations. Do not change qualification or release state
 merely because a local test passes. See [testing-context.md](testing-context.md) for detailed testing,
 Ygg/Shard, qualification and offline dependency guidance.
 
-## 5. Deliver one complete revision
+## 5. Publish and verify one complete revision
 
-The normal Gesso delivery uses the complete replacement file and a
-revision-numbered, uncompressed tar for the maintainer's installer.
-The modern delivery guide specifies the two flat regular members (source
-and commit-message file), exact revision suffix, routes and whole-tar
-archival based on the inspected November 5 installer. Verify the actual
-current installer if its behavior differs or a route is not covered.
+Follow [gesso-git-workflow.md](gesso-git-workflow.md) sections 3–5.
+Review the entire diff and test the intended tree. Publish one commit
+against the verified parent with a non-forced branch update. Check the
+remote SHA, parent, subject, complete changed paths and bytes including
+deletions. Reconcile concurrent changes and retest before retrying.
+For Gessoskill update modernization.md when applicable.
 
-Before delivery:
+## 6. Distinguish publication from testing and installation
 
-- Confirm the revision number, destination, filename/namespace routing,
-  source bytes and complete commit message.
-- Inspect the archive member list and types. Check that source and message
-  bytes match the intended files; detect duplicates, paths, extra members
-  and compression/extension mismatches.
-- Verify the exact output paths exist in the current execution environment
-  before linking them. Supply the tar and, where practical, a separate
-  complete source file link. Do not invent or reuse unavailable links.
-- Explain the bounded change, actual tests and remaining blockers. If a
-  known failure or incomplete dependency remains, identify it explicitly.
-
-A diff is useful for review but is not a replacement for the full-file
-delivery requested by the maintainer. The maintainer can of course modify
-their own source; the assistant must then acquire the changed state, not
-insist that human edits are forbidden.
-
-For authorized direct repository changes, establish the expected HEAD,
-inspect the entire proposed diff, commit only the intended scope and use
-a non-forced ref update with an expected-head check where available.
-Do not overwrite concurrent work. Gessoskill modernization uses direct
-commits on its own main branch and updates modernization.md in the same
-commit where practical. Such commits do not consume Gesso revision numbers.
-
-## 6. Confirm installation and respond to failures
-
-Track the following states separately. The labels describe operational
-observations, not a new implemented Gesso state machine.
-
-| State | Minimum supporting observation |
-| --- | --- |
-| Planned | Scope and intended revision identified |
-| Prepared | Complete replacement and delivery files exist and were checked |
-| Delivered | Actual artifact made available through the agreed channel |
-| Installed | Maintainer confirms installation or the exact change is observed in its destination |
-| Pushed | Exact remote commit and target branch observed |
-| Verified | Named checks actually ran against the identified subject and their results are known |
-
-Verification is orthogonal: a local test may run before delivery, a CI test
-after push, and physical qualification later. Do not infer a later state from
-an earlier one. An installer exit or remote commit does not imply proof,
-application or release acceptance.
+Keep prepared changes, verified remote commits, local installations, CI
+results and physical qualification separate. A commit object alone does
+not establish that the branch moved. An uploaded archive does not prove
+publication. Report any failed check and finish reconciliation before the
+next revision.
 
 When the maintainer reports an error, inspect the exact error and current
 affected files, including the installed version if different from the last
@@ -293,23 +242,13 @@ have recovered the development position merely because the archive downloaded.
 ## 8. Minimum useful response per development iteration
 
 Identify the revision and destination (or the explicit non-numbered commit),
-explain what changed and why, provide the actual deliverable or commit
-reference, report tests with their scope and any limitations, and state the
+explain what changed and why, provide the verified commit link,
+report tests with their scope and any limitations, and state the
 next unfinished obligation. Do not substitute a progress narrative for a
 requested completed revision.
 
 ## Provenance and maintenance
 
-M04 replaces the historical clipboard-centric workflow at Gessoskill commit
-34720e2e01b2c9398459f5b8db97937d4e39b07c. It preserves the full-file delivery
-principle and draws its operational rules from SKILL.md, the recovered v900
-delivery guide, established maintainer instructions, and the current Gesso
-repository. Gesso's bb.edn, script/gesso_test.clj (initial runner definitions)
-and recent commit history were inspected at application-assurance
-2a24e3a55b72664dc7b6d289edb4f5706bf05b94 (after v3776). The accepted design
-baseline is Gessoplan r5.1 fe08c4f1fa5c64ef9f666fad12f7b47d7e4fc893.
-These are historical provenance, not retrieval defaults. This revision
-did not verify the installed ins implementation, execute Gesso test gates,
-or establish new architectural/proof requirements. M05 subsequently checked
-the supplied November 5 installer; see revision-workflow.md. M12 added [testing-context.md](testing-context.md) for detailed
-testing and qualification guidance.
+The maintainer's Git workflow supersedes M04/M05 installer delivery for
+Gesso. The older package rules remain available for legacy recovery.
+See [testing-context.md](testing-context.md) for testing and qualification.
